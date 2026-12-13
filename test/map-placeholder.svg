@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="680" viewBox="0 0 820 680">
+<rect x="324" y="26" width="448" height="336" fill="#9fc5e8" stroke="#5f6368" stroke-width="3"/>
+<text x="548.0" y="194.0" font-family="sans-serif" font-size="16" fill="#333" text-anchor="middle" dominant-baseline="middle">Living room</text>
+<rect x="12" y="26" width="312" height="172" fill="#b6d7a8" stroke="#5f6368" stroke-width="3"/>
+<text x="168.0" y="112.0" font-family="sans-serif" font-size="16" fill="#333" text-anchor="middle" dominant-baseline="middle">Kitchen</text>
+<rect x="12" y="198" width="312" height="164" fill="#ffe599" stroke="#5f6368" stroke-width="3"/>
+<text x="168.0" y="280.0" font-family="sans-serif" font-size="16" fill="#333" text-anchor="middle" dominant-baseline="middle">Dining room</text>
+<rect x="324" y="362" width="336" height="292" fill="#f9cb9c" stroke="#5f6368" stroke-width="3"/>
+<text x="492.0" y="508.0" font-family="sans-serif" font-size="16" fill="#333" text-anchor="middle" dominant-baseline="middle">Bedroom</text>
+<rect x="660" y="470" width="136" height="184" fill="#d5a6bd" stroke="#5f6368" stroke-width="3"/>
+<text x="728.0" y="562.0" font-family="sans-serif" font-size="16" fill="#333" text-anchor="middle" dominant-baseline="middle">Laundry</text>
+<rect x="660" y="362" width="136" height="108" fill="#a2c4c9" stroke="#5f6368" stroke-width="3"/>
+<text x="728.0" y="416.0" font-family="sans-serif" font-size="16" fill="#333" text-anchor="middle" dominant-baseline="middle">Storage</text>
+<rect x="12" y="362" width="192" height="292" fill="#b4a7d6" stroke="#5f6368" stroke-width="3"/>
+<text x="108.0" y="508.0" font-family="sans-serif" font-size="16" fill="#333" text-anchor="middle" dominant-baseline="middle">Office</text>
+<rect x="204" y="486" width="120" height="168" fill="#ea9999" stroke="#5f6368" stroke-width="3"/>
+<text x="264.0" y="570.0" font-family="sans-serif" font-size="16" fill="#333" text-anchor="middle" dominant-baseline="middle">Bathroom</text>
+<circle cx="582" cy="230" r="9" fill="#1e88e5" stroke="#fff" stroke-width="3"/>
+<text x="10" y="670" font-family="sans-serif" font-size="14" fill="#888">placeholder map (synthetic)</text></svg>

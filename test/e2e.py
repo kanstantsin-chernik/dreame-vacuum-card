@@ -1,0 +1,283 @@
+"""Browser test for the card using the mock hass in test/index.html.
+
+Run from the repo root (needs `pip install playwright`; uses the installed Google Chrome):
+    python3 test/e2e.py
+Files are served from the repo by Playwright request interception (no web server needed).
+Screenshots go to test/screenshots/.
+"""
+import mimetypes
+import os
+import sys
+
+from playwright.sync_api import sync_playwright
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+BASE = "http://card.test/test/index.html"
+OUT = os.path.join(os.path.dirname(__file__), "screenshots")
+os.makedirs(OUT, exist_ok=True)
+P = "x60_max_ultra_complete"
+failures = []
+
+
+def check(cond, msg):
+    print(("PASS " if cond else "FAIL ") + msg)
+    if not cond:
+        failures.append(msg)
+
+
+def vac_to_map(x, y):  # same synthetic calibration as fixture.json
+    return 540 + x / 12.5, 230 - y / 12.5
+
+
+def open_page(browser, w, h, query=""):
+    ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=2 if w < 600 else 1,
+                              has_touch=w < 600, is_mobile=w < 600, timezone_id="UTC", locale="en-US")
+    def serve(route):
+        path = os.path.join(ROOT, route.request.url.split("http://card.test/", 1)[1].split("?")[0])
+        if not os.path.isfile(path):
+            return route.fulfill(status=404, body="not found")
+        ctype = mimetypes.guess_type(path)[0] or "application/octet-stream"
+        if path.endswith(".js"):
+            ctype = "text/javascript"
+        with open(path, "rb") as f:
+            route.fulfill(status=200, body=f.read(), headers={"content-type": ctype, "cache-control": "no-store"})
+    ctx.route("http://card.test/**", serve)
+    page = ctx.new_page()
+    errors = []
+    page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(f"{BASE}?{query}")
+    page.wait_for_function("window.__ready === true")
+    page.wait_for_timeout(300)
+    return ctx, page, errors
+
+
+def calls(page):
+    return page.evaluate("window.__calls")
+
+
+def click_card(page, selector):
+    page.locator(f"open-dreame-vacuum-card >> {selector}").first.click()
+
+
+def map_point(page, vx, vy):
+    box = page.locator("open-dreame-vacuum-card >> #ov").bounding_box()
+    mx, my = vac_to_map(vx, vy)
+    return box["x"] + mx * box["width"] / 820, box["y"] + my * box["height"] / 680
+
+
+def tap_map(page, vx, vy):
+    x, y = map_point(page, vx, vy)
+    page.mouse.click(x, y)
+    page.wait_for_timeout(100)
+
+
+def shot(page, name, full=True):
+    page.screenshot(path=os.path.join(OUT, name), full_page=full)
+
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(channel="chrome", headless=True)
+
+    # ---- phone, light: every tab renders
+    ctx, page, errors = open_page(browser, 412, 915)
+    shot(page, "phone-light-clean.png")
+    for tab in ["rooms", "station", "care", "settings", "history"]:
+        click_card(page, f'button[data-tab="{tab}"]')
+        page.wait_for_timeout(150)
+        html = page.locator("open-dreame-vacuum-card >> #tab").inner_html()
+        check(len(html) > 200, f"tab {tab} renders content")
+        shot(page, f"phone-light-{tab}.png")
+    # consumable bars
+    bars = page.evaluate("""() => { const c = document.querySelector('open-dreame-vacuum-card');
+      c.shadowRoot.querySelector('button[data-tab=care]').click();
+      return [...c.shadowRoot.querySelectorAll('.cons .bar i')].map(i => i.style.width); }""")
+    check(len(bars) >= 5 and "91%" in bars and "17%" in bars, f"consumable bars present {bars}")
+    low = page.locator("open-dreame-vacuum-card >> .cons.warn").count()
+    check(low >= 2, "low consumables (17%) are coloured as warning")
+    # reset with confirm
+    click_card(page, f'button[data-entity="button.{P}_reset_main_brush"]')
+    page.wait_for_timeout(100)
+    check(page.locator("open-dreame-vacuum-card >> #dlg").is_visible(), "reset asks for confirmation")
+    click_card(page, '#dlg-btns button[data-v="1"]')
+    page.wait_for_timeout(100)
+    c = calls(page)
+    check(c and c[-1] == {"domain": "button", "service": "press", "data": {"entity_id": f"button.{P}_reset_main_brush"}},
+          f"reset main brush payload {c[-1:]}")
+    check(not errors, f"no console errors (phone light) {errors}")
+    ctx.close()
+
+    # ---- rooms: map taps preselect, Start opens the "Where" dialog -> vacuum_clean_segment
+    ctx, page, errors = open_page(browser, 412, 915)
+    sel = lambda: page.evaluate("() => [...document.querySelector('open-dreame-vacuum-card')._rooms]")
+    tap_map(page, -4650, 1475)   # Kitchen (3)
+    tap_map(page, -3450, -4250)  # Bathroom (2)
+    check(sel() == [3, 2], f"map taps preselect rooms in order {sel()}")
+    tap_map(page, -4650, 1475)
+    check(sel() == [2], "second tap deselects room")
+    tap_map(page, -4650, 1475)
+    shot(page, "phone-light-rooms-selected.png")
+    click_card(page, "button.primary")
+    page.wait_for_timeout(150)
+    check(page.locator("open-dreame-vacuum-card >> #dlg").is_visible(), "Start opens the where dialog")
+    pre = page.evaluate("""() => [...document.querySelector('open-dreame-vacuum-card').shadowRoot.querySelectorAll('.wroom.on')].map(b => b.dataset.id + ':' + b.querySelector('.ord').textContent)""")
+    check(pre == ["2:1", "3:2"] or sorted(pre) == ["2:1", "3:2"], f"dialog preselects map rooms with order {pre}")
+    click_card(page, '.wroom[data-id="4"]')
+    click_card(page, '[data-act="wrep"][data-value="2"]')
+    shot(page, "phone-light-where-dialog.png", full=False)
+    n0 = len(calls(page))
+    click_card(page, '[data-w="start"]')
+    page.wait_for_timeout(100)
+    c = calls(page)[-1]
+    check(len(calls(page)) == n0 + 1 and c["service"] == "vacuum_clean_segment" and c["data"]["segments"] == [2, 3, 4]
+          and c["data"]["repeats"] == 2, f"dialog clean_segment payload {c}")
+    # whole home
+    click_card(page, "button.primary")
+    click_card(page, '[data-w="all"]')
+    click_card(page, '[data-w="start"]')
+    page.wait_for_timeout(100)
+    c = calls(page)[-1]
+    check(c == {"domain": "vacuum", "service": "start", "data": {"entity_id": f"vacuum.{P}"}}, f"whole home payload {c}")
+    # cancel sends nothing
+    n0 = len(calls(page))
+    click_card(page, "button.primary")
+    click_card(page, '[data-w="cancel"]')
+    page.wait_for_timeout(100)
+    check(len(calls(page)) == n0 and not page.locator("open-dreame-vacuum-card >> #dlg").is_visible(), "cancel closes without a call")
+
+    # ---- Genius / Manual and the cleaning row (mock simulates the robot's state changes)
+    on = lambda: page.evaluate("""() => [...document.querySelector('open-dreame-vacuum-card').shadowRoot.querySelectorAll('.mbtn.on')].map(b => b.dataset.mode || b.dataset.choice)""")
+    check(on() == ["genius", "vm"], f"rows reflect state (genius, vacuum&mop) {on()}")
+    absent = page.evaluate(f"""() => {{ const r = document.querySelector('open-dreame-vacuum-card').shadowRoot.getElementById('controls');
+        return !r.querySelector('[data-entity="select.{P}_carpet_cleaning"]') && !r.querySelector('[data-entity="select.{P}_cleangenius"]'); }}""")
+    check(absent, "carpet cleaning and CleanGenius selects are not on the Clean tab")
+    nobase = page.evaluate(f"""() => !document.querySelector('open-dreame-vacuum-card').shadowRoot.getElementById('controls').querySelector('[data-entity="button.{P}_self_clean"]')""")
+    check(nobase, "base station buttons are not on the Clean tab")
+    h = page.evaluate("() => [...document.querySelector('open-dreame-vacuum-card').shadowRoot.querySelectorAll('.mbtn')].map(b => b.getBoundingClientRect().height)")
+    check(h and all(32 <= x <= 36 for x in h), f"mode pills are compact (32-36 px) {h}")
+    def step(selector, label, expect):
+        n0 = len(calls(page))
+        click_card(page, selector)
+        page.wait_for_timeout(1200)
+        got = [(c["domain"], c["service"], c["data"]) for c in calls(page)[n0:]]
+        check(got == expect, f"{label}: {got}")
+    E = lambda k: f"select.{P}_{k}"
+    step('[data-act="cmode"][data-mode="manual"]', "Manual", [
+        ("select", "select_option", {"entity_id": E("cleangenius"), "option": "off"}),
+        ("select", "select_option", {"entity_id": E("suction_level"), "option": "strong"}),
+        ("number", "set_value", {"entity_id": f"number.{P}_wetness_level", "value": 20}),
+    ])
+    check(on() == ["manual", "vm"], f"rows after Manual {on()}")
+    shot(page, "phone-light-manual.png")
+    step('[data-act="cchoice"][data-choice="mav"]', "Manual + Mop after Vacuum",
+         [("select", "select_option", {"entity_id": E("cleaning_mode"), "option": "mopping_after_sweeping"})])
+    step('[data-act="cmode"][data-mode="genius"]', "Genius (re-applies Mop after Vacuum)", [
+        ("select", "select_option", {"entity_id": E("cleangenius"), "option": "deep_cleaning"}),
+        ("select", "select_option", {"entity_id": E("cleangenius_mode"), "option": "mop_after_vacuum"}),
+    ])
+    check(on() == ["genius", "mav"], f"rows after Genius {on()}")
+    step('[data-act="cchoice"][data-choice="vm"]', "Genius + Vacuum & Mop",
+         [("select", "select_option", {"entity_id": E("cleangenius_mode"), "option": "vacuum_and_mop"})])
+    step('[data-act="cmode"][data-mode="manual"]', "Manual again (re-applies Vacuum & Mop)", [
+        ("select", "select_option", {"entity_id": E("cleangenius"), "option": "off"}),
+        ("select", "select_option", {"entity_id": E("cleaning_mode"), "option": "sweeping_and_mopping"}),
+    ])
+    check(not errors, f"no console errors (rooms dialog + modes) {errors}")
+    ctx.close()
+
+    ctx, page, errors = open_page(browser, 412, 915)
+    tol = 2 * 12.5 * 2  # two CSS px of rounding at this scale
+    # ---- zone drag -> vacuum_clean_zone
+    click_card(page, 'button[data-mode="zone"]')
+    page.wait_for_timeout(150)
+    x0, y0 = map_point(page, -2000, 2000)
+    x1, y1 = map_point(page, 0, 0)
+    page.mouse.move(x0, y0)
+    page.mouse.down()
+    page.mouse.move((x0 + x1) / 2, (y0 + y1) / 2, steps=4)
+    page.mouse.move(x1, y1, steps=4)
+    page.mouse.up()
+    page.wait_for_timeout(150)
+    shot(page, "phone-light-zone.png")
+    click_card(page, "button.primary")
+    page.wait_for_timeout(100)
+    c = calls(page)[-1]
+    z = c["data"].get("zone", [[0]])[0]
+    ok = c["service"] == "vacuum_clean_zone" and all(abs(a - b) <= tol for a, b in zip(z, [-2000, 0, 0, 2000]))
+    check(ok, f"clean_zone payload {c}")
+
+    # ---- goto tap
+    click_card(page, 'button[data-mode="goto"]')
+    tap_map(page, 1000, 1000)
+    click_card(page, "button.primary")
+    page.wait_for_timeout(100)
+    c = calls(page)[-1]
+    check(c["service"] == "vacuum_goto" and abs(c["data"]["x"] - 1000) <= tol and abs(c["data"]["y"] - 1000) <= tol,
+          f"goto payload {c}")
+    # ---- spot
+    click_card(page, 'button[data-mode="spot"]')
+    tap_map(page, -1000, -3000)
+    click_card(page, "button.primary")
+    page.wait_for_timeout(100)
+    c = calls(page)[-1]
+    check(c["service"] == "vacuum_clean_spot" and len(c["data"]["points"]) == 1, f"clean_spot payload {c}")
+    check(not errors, f"no console errors (map interactions) {errors}")
+    ctx.close()
+
+    # ---- manual (CleanGenius off) controls + cleaning state + state push diffing
+    ctx, page, errors = open_page(browser, 412, 915, "variant=manual,cleaning")
+    shot(page, "phone-light-cleaning-manual.png")
+    click_card(page, 'button[data-act="tune"]')
+    click_card(page, f'button[data-act="option"][data-entity="select.{P}_suction_level"][data-value="turbo"]')
+    page.wait_for_timeout(100)
+    c = calls(page)[-1]
+    check(c == {"domain": "select", "service": "select_option", "data": {"entity_id": f"select.{P}_suction_level", "option": "turbo"}},
+          f"suction segmented control payload {c}")
+    check(page.locator("open-dreame-vacuum-card >> button.primary").inner_text().strip() == "Pause", "primary is Pause while cleaning")
+    click_card(page, "button.primary")
+    page.wait_for_timeout(100)
+    check(calls(page)[-1]["service"] == "pause", "pause call")
+    page.evaluate(f"window.__push('vacuum.{P}', 'paused', {{running:false, paused:true}})")
+    page.wait_for_timeout(100)
+    check(page.locator("open-dreame-vacuum-card >> button.primary").inner_text().strip() == "Resume", "primary becomes Resume after state push")
+    # map image element survives state pushes (no full rebuild)
+    same = page.evaluate("""() => { const r = document.querySelector('open-dreame-vacuum-card').shadowRoot;
+        const a = r.getElementById('img'); window.__push('sensor.x60_max_ultra_complete_battery_level', '80', {unit_of_measurement:'%'});
+        return a === r.getElementById('img'); }""")
+    check(same, "map <img> is reused across hass updates")
+    click_card(page, 'button[data-tab="settings"]')
+    page.wait_for_timeout(100)
+    click_card(page, f'button[data-act="toggle"][data-entity="switch.{P}_carpet_boost"]')
+    page.wait_for_timeout(100)
+    c = calls(page)[-1]
+    check(c == {"domain": "switch", "service": "turn_off", "data": {"entity_id": f"switch.{P}_carpet_boost"}}, f"switch toggle payload {c}")
+    click_card(page, 'button[data-tab="rooms"]')
+    page.wait_for_timeout(100)
+    page.evaluate("""() => document.querySelector('open-dreame-vacuum-card').shadowRoot.querySelectorAll('details.room').forEach((d,i)=>{ if(i<2) d.open = true; })""")
+    shot(page, "phone-light-rooms-custom.png")
+    check(not errors, f"no console errors (manual variant) {errors}")
+    ctx.close()
+
+    # ---- dark phone + error banner
+    ctx, page, errors = open_page(browser, 412, 915, "theme=dark&variant=error")
+    check(page.locator("open-dreame-vacuum-card >> .banner.error").count() == 1, "error banner shown")
+    shot(page, "phone-dark-clean-error.png")
+    click_card(page, 'button[data-tab="station"]')
+    shot(page, "phone-dark-station.png")
+    check(page.locator("open-dreame-vacuum-card >> .tile.bad").count() >= 1, "bad station status highlighted")
+    check(not errors, f"no console errors (dark) {errors}")
+    ctx.close()
+
+    # ---- desktop light + dark
+    for theme in ["light", "dark"]:
+        ctx, page, errors = open_page(browser, 1280, 800, f"theme={theme}")
+        shot(page, f"desktop-{theme}-clean.png")
+        click_card(page, 'button[data-tab="care"]')
+        shot(page, f"desktop-{theme}-care.png")
+        check(not errors, f"no console errors (desktop {theme}) {errors}")
+        ctx.close()
+
+    browser.close()
+
+print(f"\n{len(failures)} failure(s)")
+sys.exit(1 if failures else 0)

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>open-dreame-vacuum-card test harness</title>
+<style>
+  /* Approximations of Home Assistant's default theme variables. */
+  body { margin:0; font-family: Roboto, system-ui, sans-serif; padding:8px;
+    --primary-color:#03a9f4; --text-primary-color:#fff; --primary-text-color:#212121; --secondary-text-color:#727272;
+    --card-background-color:#fff; --divider-color:rgba(0,0,0,.12); --error-color:#db4437; --warning-color:#ffa600;
+    --success-color:#43a047; --ha-card-border-radius:12px; background:#fafafa; color:var(--primary-text-color); }
+  body.dark { --primary-text-color:#e1e1e1; --secondary-text-color:#9b9b9b; --card-background-color:#1c1c1c;
+    --divider-color:rgba(225,225,225,.12); background:#111; }
+  ha-card { display:block; background:var(--card-background-color); border-radius:var(--ha-card-border-radius);
+    box-shadow:0 2px 2px rgba(0,0,0,.14), 0 1px 5px rgba(0,0,0,.12); }
+  ha-icon { display:inline-flex; width:var(--mdc-icon-size, 24px); height:var(--mdc-icon-size, 24px); }
+  #wrap { max-width: 1240px; margin: 0 auto; }
+  #log { font: 12px monospace; white-space: pre-wrap; color: var(--secondary-text-color); margin-top: 8px; }
+</style>
+</head>
+<body>
+<div id="wrap"><open-dreame-vacuum-card id="card"></open-dreame-vacuum-card></div>
+<div id="log"></div>
+<script type="module">
+  // Minimal stubs for HA's own elements. ha-icon draws a small dot so layout is visible.
+  customElements.define('ha-card', class extends HTMLElement {});
+  customElements.define('ha-icon', class extends HTMLElement {
+    connectedCallback() {
+      if (this.shadowRoot) return;
+      this.attachShadow({ mode: 'open' }).innerHTML = '<style>:host{display:inline-flex;width:var(--mdc-icon-size,24px);height:var(--mdc-icon-size,24px)}svg{width:100%;height:100%}</style>'
+        + '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="currentColor" opacity=".55"/></svg>';
+    }
+  });
+
+  const q = new URLSearchParams(location.search);
+  if (q.get('theme') === 'dark') document.body.classList.add('dark');
+  const fixture = await (await fetch('fixture.json')).json();
+  const states = structuredClone(fixture.states);
+  const P = 'x60_max_ultra_complete';
+  const set = (eid, state, attrs = {}) => { states[eid] = { ...(states[eid] || { entity_id: eid, attributes: {} }), state, attributes: { ...(states[eid]?.attributes || {}), ...attrs } }; };
+
+  // Variants exercise states the recorder snapshot didn't capture.
+  const variant = q.get('variant') || '';
+  if (variant.includes('manual')) {
+    set(`select.${P}_cleangenius`, 'off');
+    set(`select.${P}_cleaning_mode`, 'sweeping_and_mopping', { options: ['sweeping', 'mopping', 'sweeping_and_mopping', 'mopping_after_sweeping'] });
+    set(`number.${P}_wetness_level`, '16', { min: 1, max: 32, step: 1 });
+    set(`select.${P}_suction_level`, 'standard');
+    set(`select.${P}_mop_pad_humidity`, 'moist');
+    set(`select.${P}_cleaning_route`, 'standard');
+    set(`switch.${P}_customized_cleaning`, 'on');
+    for (const id of [3, 10]) {
+      set(`select.${P}_room_${id}_suction_level`, 'strong');
+      set(`select.${P}_room_${id}_cleaning_times`, '2x');
+    }
+  }
+  if (variant.includes('cleaning')) {
+    set(`vacuum.${P}`, 'cleaning', { running: true, started: true });
+    set(`sensor.${P}_state`, 'sweeping_and_mopping');
+    set(`sensor.${P}_cleaning_progress`, '42', { unit_of_measurement: '%' });
+  }
+  if (variant.includes('error')) {
+    set(`sensor.${P}_error`, 'main_brush_tangled', { description: 'Main brush is tangled. Remove and clean it.' });
+    set(`sensor.${P}_low_water_warning`, 'no_water_left', {});
+    set(`sensor.${P}_clean_water_tank_status`, 'not_installed');
+  }
+
+  const calls = (window.__calls = []);
+  const log = document.getElementById('log');
+  const tr = fixture.translations || {};
+  const hass = {
+    states,
+    entities: fixture.entities,
+    language: 'en',
+    locale: { language: 'en' },
+    themes: { darkMode: document.body.classList.contains('dark') },
+    user: { is_admin: true, name: 'test' },
+    hassUrl: (p) => p,
+    formatEntityState(so, state) {
+      const st = state ?? so.state;
+      if (st === 'unavailable') return 'Unavailable';
+      if (st === 'unknown') return 'Unknown';
+      const t = tr[so.entity_id]?.[st];
+      if (t) return t;
+      const u = so.attributes?.unit_of_measurement;
+      if (state === undefined && u && !isNaN(Number(st))) return `${Math.round(Number(st) * 10) / 10} ${u}`;
+      if (so.entity_id.startsWith('vacuum.')) return { cleaning: 'Cleaning', docked: 'Docked', idle: 'Idle', paused: 'Paused', returning: 'Returning', error: 'Error' }[st] || st;
+      return String(st).replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
+    },
+    callService(domain, service, data) {
+      calls.push({ domain, service, data });
+      log.textContent = calls.map((c) => `${c.domain}.${c.service} ${JSON.stringify(c.data)}`).join('\n');
+      // Simulate the robot: settings change state; CleanGenius hides/shows the manual settings.
+      setTimeout(() => simulate(domain, service, data), 30);
+      return Promise.resolve();
+    },
+  };
+  const MANUAL = { suction_level: 'standard', cleaning_mode: 'sweeping_and_mopping', mop_pad_humidity: 'moist', wetness_level: '16', cleaning_route: 'standard' };
+  const MANUAL_OPTS = { suction_level: ['quiet', 'standard', 'strong', 'turbo'], cleaning_mode: ['sweeping', 'mopping', 'sweeping_and_mopping', 'mopping_after_sweeping'], mop_pad_humidity: ['slightly_dry', 'moist', 'wet'], cleaning_route: ['quick', 'standard', 'intensive', 'deep'] };
+  const remembered = {};
+  function simulate(domain, service, data) {
+    const eid = data.entity_id;
+    if (domain === 'select' && service === 'select_option') set(eid, data.option);
+    if (domain === 'number' && service === 'set_value') set(eid, String(data.value));
+    if (eid === `select.${P}_cleangenius`) {
+      for (const [k, v] of Object.entries(MANUAL)) {
+        const e = `${k === 'wetness_level' ? 'number' : 'select'}.${P}_${k}`;
+        // the robot remembers manual values while CleanGenius is on
+        if (data.option === 'off') set(e, remembered[e] || v, k === 'wetness_level' ? { min: 1, max: 32, step: 1 } : { options: MANUAL_OPTS[k] });
+        else {
+          if (states[e] && states[e].state !== 'unavailable') remembered[e] = states[e].state;
+          set(e, 'unavailable', k === 'wetness_level' ? {} : { options: ['unavailable'] });
+        }
+      }
+    }
+    card.hass = { ...hass, states: { ...states } };
+  }
+  window.__hass = hass;
+  // Simulate a state push so the card's diffing path runs too.
+  window.__push = (eid, state, attrs) => { set(eid, state, attrs); card.hass = { ...hass, states: { ...states } }; };
+
+  await import('../dreame-vacuum-card.js');
+  const card = document.getElementById('card');
+  card.setConfig({ entity: `vacuum.${P}`, ...(q.get('tab') ? { default_tab: q.get('tab') } : {}) });
+  card.hass = hass;
+  window.__ready = true;
+</script>
+</body>
+</html>

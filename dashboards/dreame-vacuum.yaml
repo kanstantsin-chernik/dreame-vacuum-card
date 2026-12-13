@@ -1,0 +1,10 @@
+# Example YAML-mode dashboard: one panel view holding the card.
+title: Vacuum
+views:
+  - title: Vacuum
+    path: vacuum
+    icon: mdi:robot-vacuum
+    type: panel
+    cards:
+      - type: custom:open-dreame-vacuum-card
+        entity: vacuum.x60_max_ultra_complete

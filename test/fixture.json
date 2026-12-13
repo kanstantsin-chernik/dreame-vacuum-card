@@ -1,0 +1,5435 @@
+{
+ "note": "Synthetic test fixture. Entity ids, option lists and attribute shapes follow the Tasshack dreame_vacuum integration for an X60-class robot; all values, room names, coordinates, calibration and history are made up. The map image is test/map-placeholder.svg.",
+ "states": {
+  "vacuum.x60_max_ultra_complete": {
+   "entity_id": "vacuum.x60_max_ultra_complete",
+   "state": "cleaning",
+   "attributes": {
+    "cleaning_paused": 0,
+    "relocation_status": "Located",
+    "low_water_warning": "No warning",
+    "voice_packet_id": "EN",
+    "timezone": "UTC",
+    "scheduled_clean": false,
+    "schedule": [],
+    "map_recovery_status": "Idle",
+    "map_backup_status": "Idle",
+    "station_drainage_status": "Idle",
+    "smart_mop_washing": false,
+    "pet_focused_cleaning": true,
+    "dnd": [
+     {
+      "id": 0,
+      "enabled": false,
+      "start": "22:00",
+      "end": "08:00",
+      "repeats": 127,
+      "wins": 0
+     }
+    ],
+    "shortcuts": {},
+    "cleaning_sequence": [
+     3,
+     2,
+     12,
+     10,
+     9,
+     7,
+     4,
+     1
+    ],
+    "started": false,
+    "paused": false,
+    "running": false,
+    "returning_paused": false,
+    "returning": false,
+    "mapping": false,
+    "washing": true,
+    "washing_paused": false,
+    "drying": false,
+    "low_water": false,
+    "active_segments": null,
+    "rooms": {
+     "Home": [
+      {
+       "id": 1,
+       "name": "Storage",
+       "icon": "mdi:package-variant",
+       "type": 10,
+       "index": 0
+      },
+      {
+       "id": 2,
+       "name": "Bathroom",
+       "icon": "mdi:toilet",
+       "type": 6,
+       "index": 0
+      },
+      {
+       "id": 3,
+       "name": "Kitchen",
+       "icon": "mdi:chef-hat",
+       "type": 4,
+       "index": 0
+      },
+      {
+       "id": 4,
+       "name": "Laundry",
+       "icon": "mdi:washing-machine",
+       "type": 0,
+       "index": 0
+      },
+      {
+       "id": 7,
+       "name": "Bedroom",
+       "icon": "mdi:bed-outline",
+       "type": 2,
+       "index": 0
+      },
+      {
+       "id": 9,
+       "name": "Office",
+       "icon": "mdi:desk",
+       "type": 0,
+       "index": 0
+      },
+      {
+       "id": 10,
+       "name": "Living room",
+       "icon": "mdi:sofa-outline",
+       "type": 1,
+       "index": 0
+      },
+      {
+       "id": 12,
+       "name": "Dining room",
+       "icon": "mdi:silverware-fork-knife",
+       "type": 5,
+       "index": 0
+      }
+     ]
+    },
+    "firmware_version": "1000",
+    "device_class": "dreame_vacuum",
+    "icon": "mdi:water-sync",
+    "friendly_name": "X60 Max Ultra Complete",
+    "fan_speed_list": [
+     "Quiet",
+     "Standard",
+     "Strong",
+     "Turbo"
+    ],
+    "supported_features": 13180
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_cleaning_time": {
+   "entity_id": "sensor.x60_max_ultra_complete_cleaning_time",
+   "state": "25",
+   "attributes": {
+    "unit_of_measurement": "min",
+    "device_class": "duration",
+    "icon": "mdi:timer-sand",
+    "friendly_name": "X60 Max Ultra Complete Cleaning Time"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_mapping_time": {
+   "entity_id": "sensor.x60_max_ultra_complete_mapping_time",
+   "state": "unavailable",
+   "attributes": {
+    "unit_of_measurement": "min",
+    "device_class": "duration",
+    "icon": "mdi:map-clock",
+    "friendly_name": "X60 Max Ultra Complete Mapping Time"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_cleaned_area": {
+   "entity_id": "sensor.x60_max_ultra_complete_cleaned_area",
+   "state": "42",
+   "attributes": {
+    "unit_of_measurement": "ft²",
+    "device_class": "area",
+    "icon": "mdi:ruler-square",
+    "friendly_name": "X60 Max Ultra Complete Cleaned Area"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_state": {
+   "entity_id": "sensor.x60_max_ultra_complete_state",
+   "state": "washing",
+   "attributes": {
+    "value": 9,
+    "icon": "mdi:robot-vacuum",
+    "friendly_name": "X60 Max Ultra Complete State"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_status": {
+   "entity_id": "sensor.x60_max_ultra_complete_status",
+   "state": "charging",
+   "attributes": {
+    "value": 6,
+    "icon": "mdi:vacuum",
+    "friendly_name": "X60 Max Ultra Complete Status"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_relocation_status": {
+   "entity_id": "sensor.x60_max_ultra_complete_relocation_status",
+   "state": "located",
+   "attributes": {
+    "value": 0,
+    "icon": "mdi:map-marker-radius",
+    "friendly_name": "X60 Max Ultra Complete Relocation Status"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_task_status": {
+   "entity_id": "sensor.x60_max_ultra_complete_task_status",
+   "state": "completed",
+   "attributes": {
+    "value": 0,
+    "icon": "mdi:file-tree",
+    "friendly_name": "X60 Max Ultra Complete Task Status"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_mop_pad": {
+   "entity_id": "sensor.x60_max_ultra_complete_mop_pad",
+   "state": "installed",
+   "attributes": {
+    "icon": "mdi:google-circles-communities",
+    "friendly_name": "X60 Max Ultra Complete Mop Pad"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_dust_collection": {
+   "entity_id": "sensor.x60_max_ultra_complete_dust_collection",
+   "state": "not_available",
+   "attributes": {
+    "value": 0,
+    "icon": "mdi:delete-off",
+    "friendly_name": "X60 Max Ultra Complete Dust Collection"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_auto_empty_status": {
+   "entity_id": "sensor.x60_max_ultra_complete_auto_empty_status",
+   "state": "idle",
+   "attributes": {
+    "value": 0,
+    "icon": "mdi:delete",
+    "friendly_name": "X60 Max Ultra Complete Auto Empty Status"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_self_wash_base_status": {
+   "entity_id": "sensor.x60_max_ultra_complete_self_wash_base_status",
+   "state": "washing",
+   "attributes": {
+    "value": 1,
+    "icon": "mdi:dishwasher",
+    "friendly_name": "X60 Max Ultra Complete Self-Wash Base Status"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_low_water_warning": {
+   "entity_id": "sensor.x60_max_ultra_complete_low_water_warning",
+   "state": "no_warning",
+   "attributes": {
+    "value": 0,
+    "icon": "mdi:water-check",
+    "friendly_name": "X60 Max Ultra Complete Low Water Warning"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_drainage_status": {
+   "entity_id": "sensor.x60_max_ultra_complete_drainage_status",
+   "state": "idle",
+   "attributes": {
+    "value": 0,
+    "icon": "mdi:pump-off",
+    "friendly_name": "X60 Max Ultra Complete Drainage Status"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_task_type": {
+   "entity_id": "sensor.x60_max_ultra_complete_task_type",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:sitemap",
+    "friendly_name": "X60 Max Ultra Complete Task Type"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_stream_status": {
+   "entity_id": "sensor.x60_max_ultra_complete_stream_status",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:webcam-off",
+    "friendly_name": "X60 Max Ultra Complete Stream Status"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_error": {
+   "entity_id": "sensor.x60_max_ultra_complete_error",
+   "state": "no_error",
+   "attributes": {
+    "value": 0,
+    "faults": [],
+    "description": "No error",
+    "icon": "mdi:check-circle-outline",
+    "friendly_name": "X60 Max Ultra Complete Error"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_charging_status": {
+   "entity_id": "sensor.x60_max_ultra_complete_charging_status",
+   "state": "charging",
+   "attributes": {
+    "value": 1,
+    "icon": "mdi:home-lightning-bolt",
+    "friendly_name": "X60 Max Ultra Complete Charging Status"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_battery_level": {
+   "entity_id": "sensor.x60_max_ultra_complete_battery_level",
+   "state": "91",
+   "attributes": {
+    "state_class": "measurement",
+    "value": 91,
+    "unit_of_measurement": "%",
+    "device_class": "battery",
+    "icon": "mdi:battery-charging-100",
+    "friendly_name": "X60 Max Ultra Complete Battery Level"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_main_brush_left": {
+   "entity_id": "sensor.x60_max_ultra_complete_main_brush_left",
+   "state": "91",
+   "attributes": {
+    "unit_of_measurement": "%",
+    "icon": "mdi:car-turbocharger",
+    "friendly_name": "X60 Max Ultra Complete Main Brush"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_main_brush_time_left": {
+   "entity_id": "sensor.x60_max_ultra_complete_main_brush_time_left",
+   "state": "275",
+   "attributes": {
+    "unit_of_measurement": "h",
+    "device_class": "duration",
+    "icon": "mdi:car-turbocharger",
+    "friendly_name": "X60 Max Ultra Complete Main Brush Time Left"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_side_brush_left": {
+   "entity_id": "sensor.x60_max_ultra_complete_side_brush_left",
+   "state": "87",
+   "attributes": {
+    "unit_of_measurement": "%",
+    "icon": "mdi:pinwheel-outline",
+    "friendly_name": "X60 Max Ultra Complete Side Brush"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_side_brush_time_left": {
+   "entity_id": "sensor.x60_max_ultra_complete_side_brush_time_left",
+   "state": "175",
+   "attributes": {
+    "unit_of_measurement": "h",
+    "device_class": "duration",
+    "icon": "mdi:pinwheel-outline",
+    "friendly_name": "X60 Max Ultra Complete Side Brush Time Left"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_filter_left": {
+   "entity_id": "sensor.x60_max_ultra_complete_filter_left",
+   "state": "83",
+   "attributes": {
+    "unit_of_measurement": "%",
+    "icon": "mdi:air-filter",
+    "friendly_name": "X60 Max Ultra Complete Filter"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_filter_time_left": {
+   "entity_id": "sensor.x60_max_ultra_complete_filter_time_left",
+   "state": "125",
+   "attributes": {
+    "unit_of_measurement": "h",
+    "device_class": "duration",
+    "icon": "mdi:air-filter",
+    "friendly_name": "X60 Max Ultra Complete Filter Time Left"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_sensor_dirty_left": {
+   "entity_id": "sensor.x60_max_ultra_complete_sensor_dirty_left",
+   "state": "17",
+   "attributes": {
+    "unit_of_measurement": "%",
+    "icon": "mdi:radar",
+    "friendly_name": "X60 Max Ultra Complete Sensor Cleaning"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_sensor_dirty_time_left": {
+   "entity_id": "sensor.x60_max_ultra_complete_sensor_dirty_time_left",
+   "state": "5",
+   "attributes": {
+    "unit_of_measurement": "h",
+    "device_class": "duration",
+    "icon": "mdi:radar",
+    "friendly_name": "X60 Max Ultra Complete Sensor Dirty Time Left"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_wheel_dirty_left": {
+   "entity_id": "sensor.x60_max_ultra_complete_wheel_dirty_left",
+   "state": "17",
+   "attributes": {
+    "unit_of_measurement": "%",
+    "icon": "mdi:tire",
+    "friendly_name": "X60 Max Ultra Complete Wheel Cleaning"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_wheel_dirty_time_left": {
+   "entity_id": "sensor.x60_max_ultra_complete_wheel_dirty_time_left",
+   "state": "5",
+   "attributes": {
+    "unit_of_measurement": "h",
+    "device_class": "duration",
+    "icon": "mdi:tire",
+    "friendly_name": "X60 Max Ultra Complete Wheel Dirty Time Left"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_first_cleaning_date": {
+   "entity_id": "sensor.x60_max_ultra_complete_first_cleaning_date",
+   "state": "2026-01-01T09:00:00+00:00",
+   "attributes": {
+    "value": 1767258000,
+    "device_class": "timestamp",
+    "icon": "mdi:calendar-start",
+    "friendly_name": "X60 Max Ultra Complete First Cleaning Date"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_total_cleaning_time": {
+   "entity_id": "sensor.x60_max_ultra_complete_total_cleaning_time",
+   "state": "1200",
+   "attributes": {
+    "state_class": "total_increasing",
+    "unit_of_measurement": "min",
+    "device_class": "duration",
+    "icon": "mdi:timer-outline",
+    "friendly_name": "X60 Max Ultra Complete Total Cleaning Time"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_cleaning_count": {
+   "entity_id": "sensor.x60_max_ultra_complete_cleaning_count",
+   "state": "40",
+   "attributes": {
+    "state_class": "total_increasing",
+    "unit_of_measurement": "x",
+    "icon": "mdi:counter",
+    "friendly_name": "X60 Max Ultra Complete Cleaning Count"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_total_cleaned_area": {
+   "entity_id": "sensor.x60_max_ultra_complete_total_cleaned_area",
+   "state": "850",
+   "attributes": {
+    "state_class": "total_increasing",
+    "unit_of_measurement": "ft²",
+    "device_class": "area",
+    "icon": "mdi:set-square",
+    "friendly_name": "X60 Max Ultra Complete Total Cleaned Area"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_clean_water_tank_status": {
+   "entity_id": "sensor.x60_max_ultra_complete_clean_water_tank_status",
+   "state": "installed",
+   "attributes": {
+    "value": 0,
+    "icon": "mdi:beer",
+    "friendly_name": "X60 Max Ultra Complete Clean Water Tank Status"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_dirty_water_tank_status": {
+   "entity_id": "sensor.x60_max_ultra_complete_dirty_water_tank_status",
+   "state": "installed",
+   "attributes": {
+    "value": 0,
+    "icon": "mdi:glass-mug",
+    "friendly_name": "X60 Max Ultra Complete Dirty Water Tank Status"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_dust_bag_status": {
+   "entity_id": "sensor.x60_max_ultra_complete_dust_bag_status",
+   "state": "installed",
+   "attributes": {
+    "value": 0,
+    "icon": "mdi:delete-circle-outline",
+    "friendly_name": "X60 Max Ultra Complete Dust Bag Status"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_detergent_status": {
+   "entity_id": "sensor.x60_max_ultra_complete_detergent_status",
+   "state": "installed",
+   "attributes": {
+    "value": 0,
+    "icon": "mdi:chart-bubble",
+    "friendly_name": "X60 Max Ultra Complete Detergent Status"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_station_drainage_status": {
+   "entity_id": "sensor.x60_max_ultra_complete_station_drainage_status",
+   "state": "idle",
+   "attributes": {
+    "value": 0,
+    "icon": "mdi:water-pump",
+    "friendly_name": "X60 Max Ultra Complete Station Drainage Status"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_hot_water_status": {
+   "entity_id": "sensor.x60_max_ultra_complete_hot_water_status",
+   "state": "enabled",
+   "attributes": {
+    "value": 1,
+    "icon": "mdi:water-thermometer",
+    "friendly_name": "X60 Max Ultra Complete Hot Water Status"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_current_room": {
+   "entity_id": "sensor.x60_max_ultra_complete_current_room",
+   "state": "Living room",
+   "attributes": {
+    "room_id": 10,
+    "room_icon": "mdi:sofa-outline",
+    "room_name": "Living room",
+    "icon": "mdi:home-map-marker",
+    "friendly_name": "X60 Max Ultra Complete Current Room"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_cleaning_history": {
+   "entity_id": "sensor.x60_max_ultra_complete_cleaning_history",
+   "state": "2026-01-15T09:00:00+00:00",
+   "attributes": {
+    "device_class": "timestamp",
+    "icon": "mdi:clipboard-text-clock",
+    "friendly_name": "X60 Max Ultra Complete Cleaning History",
+    "01-15 09:00": {
+     "timestamp": 1768467600.0,
+     "cleaning_time": "25 min",
+     "cleaned_area": "18 m²",
+     "status": "Room cleaning",
+     "completed": true,
+     "mop_pad": "Installed",
+     "cleanup_method": "Cleangenius",
+     "multiple_cleaning_time": 1768469100,
+     "pet": false
+    },
+    "01-14 14:00": {
+     "timestamp": 1768399200.0,
+     "cleaning_time": "62 min",
+     "cleaned_area": "48 m²",
+     "status": "Cleaning",
+     "completed": true,
+     "mop_pad": "Installed",
+     "cleanup_method": "Cleangenius",
+     "multiple_cleaning_time": 1768402920,
+     "pet": false
+    },
+    "01-13 19:00": {
+     "timestamp": 1768330800.0,
+     "cleaning_time": "12 min",
+     "cleaned_area": "7 m²",
+     "status": "Room cleaning",
+     "completed": true,
+     "mop_pad": "Installed",
+     "cleanup_method": "Custom",
+     "multiple_cleaning_time": 1768331520,
+     "pet": false
+    },
+    "01-13 00:00": {
+     "timestamp": 1768262400.0,
+     "cleaning_time": "8 min",
+     "cleaned_area": "5 m²",
+     "status": "Zone cleaning",
+     "completed": false,
+     "mop_pad": "Installed",
+     "cleanup_method": "Custom",
+     "multiple_cleaning_time": 1768262880,
+     "pet": false
+    },
+    "01-12 05:00": {
+     "timestamp": 1768194000.0,
+     "cleaning_time": "40 min",
+     "cleaned_area": "30 m²",
+     "status": "Cleaning",
+     "completed": true,
+     "mop_pad": "Installed",
+     "cleanup_method": "Cleangenius",
+     "multiple_cleaning_time": 1768196400,
+     "pet": false
+    },
+    "01-11 10:00": {
+     "timestamp": 1768125600.0,
+     "cleaning_time": "15 min",
+     "cleaned_area": "10 m²",
+     "status": "Room cleaning",
+     "completed": true,
+     "mop_pad": "Installed",
+     "cleanup_method": "Custom",
+     "multiple_cleaning_time": 1768126500,
+     "pet": false
+    },
+    "01-10 15:00": {
+     "timestamp": 1768057200.0,
+     "cleaning_time": "25 min",
+     "cleaned_area": "18 m²",
+     "status": "Room cleaning",
+     "completed": true,
+     "mop_pad": "Installed",
+     "cleanup_method": "Cleangenius",
+     "multiple_cleaning_time": 1768058700,
+     "pet": false
+    },
+    "01-09 20:00": {
+     "timestamp": 1767988800.0,
+     "cleaning_time": "62 min",
+     "cleaned_area": "48 m²",
+     "status": "Cleaning",
+     "completed": true,
+     "mop_pad": "Installed",
+     "cleanup_method": "Cleangenius",
+     "multiple_cleaning_time": 1767992520,
+     "pet": false
+    },
+    "01-09 01:00": {
+     "timestamp": 1767920400.0,
+     "cleaning_time": "12 min",
+     "cleaned_area": "7 m²",
+     "status": "Room cleaning",
+     "completed": true,
+     "mop_pad": "Installed",
+     "cleanup_method": "Custom",
+     "multiple_cleaning_time": 1767921120,
+     "pet": false
+    },
+    "01-08 06:00": {
+     "timestamp": 1767852000.0,
+     "cleaning_time": "8 min",
+     "cleaned_area": "5 m²",
+     "status": "Zone cleaning",
+     "completed": true,
+     "mop_pad": "Installed",
+     "cleanup_method": "Custom",
+     "multiple_cleaning_time": 1767852480,
+     "pet": false
+    },
+    "01-07 11:00": {
+     "timestamp": 1767783600.0,
+     "cleaning_time": "40 min",
+     "cleaned_area": "30 m²",
+     "status": "Cleaning",
+     "completed": true,
+     "mop_pad": "Installed",
+     "cleanup_method": "Cleangenius",
+     "multiple_cleaning_time": 1767786000,
+     "pet": false
+    },
+    "01-06 16:00": {
+     "timestamp": 1767715200.0,
+     "cleaning_time": "15 min",
+     "cleaned_area": "10 m²",
+     "status": "Room cleaning",
+     "completed": true,
+     "mop_pad": "Installed",
+     "cleanup_method": "Custom",
+     "multiple_cleaning_time": 1767716100,
+     "pet": false
+    },
+    "01-05 21:00": {
+     "timestamp": 1767646800.0,
+     "cleaning_time": "25 min",
+     "cleaned_area": "18 m²",
+     "status": "Room cleaning",
+     "completed": true,
+     "mop_pad": "Installed",
+     "cleanup_method": "Cleangenius",
+     "multiple_cleaning_time": 1767648300,
+     "pet": false
+    },
+    "01-05 02:00": {
+     "timestamp": 1767578400.0,
+     "cleaning_time": "62 min",
+     "cleaned_area": "48 m²",
+     "status": "Cleaning",
+     "completed": true,
+     "mop_pad": "Installed",
+     "cleanup_method": "Cleangenius",
+     "multiple_cleaning_time": 1767582120,
+     "pet": false
+    }
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_cruising_history": {
+   "entity_id": "sensor.x60_max_ultra_complete_cruising_history",
+   "state": "unavailable",
+   "attributes": {
+    "device_class": "timestamp",
+    "icon": "mdi:map-marker-path",
+    "friendly_name": "X60 Max Ultra Complete Cruising History"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_cleaning_progress": {
+   "entity_id": "sensor.x60_max_ultra_complete_cleaning_progress",
+   "state": "unavailable",
+   "attributes": {
+    "unit_of_measurement": "%",
+    "icon": "mdi:home-percent",
+    "friendly_name": "X60 Max Ultra Complete Cleaning Progress"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_drying_progress": {
+   "entity_id": "sensor.x60_max_ultra_complete_drying_progress",
+   "state": "unavailable",
+   "attributes": {
+    "unit_of_measurement": "%",
+    "icon": "mdi:water-percent",
+    "friendly_name": "X60 Max Ultra Complete Drying Progress"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_drying_left": {
+   "entity_id": "sensor.x60_max_ultra_complete_drying_left",
+   "state": "unavailable",
+   "attributes": {
+    "unit_of_measurement": "min",
+    "device_class": "duration",
+    "icon": "mdi:water-percent",
+    "friendly_name": "X60 Max Ultra Complete Drying Left"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "sensor.x60_max_ultra_complete_firmware_version": {
+   "entity_id": "sensor.x60_max_ultra_complete_firmware_version",
+   "state": "1000",
+   "attributes": {
+    "icon": "mdi:chip",
+    "friendly_name": "X60 Max Ultra Complete Firmware Version"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "binary_sensor.x60_max_ultra_complete_charging_state": {
+   "entity_id": "binary_sensor.x60_max_ultra_complete_charging_state",
+   "state": "on",
+   "attributes": {
+    "device_class": "battery_charging",
+    "icon": "mdi:power-plug-battery",
+    "friendly_name": "X60 Max Ultra Complete Charging State"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "binary_sensor.x60_max_ultra_complete_lds_status": {
+   "entity_id": "binary_sensor.x60_max_ultra_complete_lds_status",
+   "state": "on",
+   "attributes": {
+    "value": 1,
+    "device_class": "opening",
+    "icon": "mdi:upload-circle",
+    "friendly_name": "X60 Max Ultra Complete LDS Status"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "binary_sensor.x60_max_ultra_complete_problem": {
+   "entity_id": "binary_sensor.x60_max_ultra_complete_problem",
+   "state": "off",
+   "attributes": {
+    "type": null,
+    "code": null,
+    "device_class": "problem",
+    "icon": "mdi:check-circle-outline",
+    "friendly_name": "X60 Max Ultra Complete Problem"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "binary_sensor.x60_max_ultra_complete_maintenance": {
+   "entity_id": "binary_sensor.x60_max_ultra_complete_maintenance",
+   "state": "off",
+   "attributes": {
+    "items": [],
+    "device_class": "problem",
+    "icon": "mdi:wrench-check",
+    "friendly_name": "X60 Max Ultra Complete Maintenance"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_resume_cleaning": {
+   "entity_id": "switch.x60_max_ultra_complete_resume_cleaning",
+   "state": "on",
+   "attributes": {
+    "value": 1,
+    "icon": "mdi:play-pause",
+    "friendly_name": "X60 Max Ultra Complete Resume Cleaning"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_carpet_boost": {
+   "entity_id": "switch.x60_max_ultra_complete_carpet_boost",
+   "state": "on",
+   "attributes": {
+    "icon": "mdi:upload",
+    "friendly_name": "X60 Max Ultra Complete Carpet Boost"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_obstacle_avoidance": {
+   "entity_id": "switch.x60_max_ultra_complete_obstacle_avoidance",
+   "state": "on",
+   "attributes": {
+    "icon": "mdi:video-3d",
+    "friendly_name": "X60 Max Ultra Complete Obstacle Avoidance"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_customized_cleaning": {
+   "entity_id": "switch.x60_max_ultra_complete_customized_cleaning",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:home-search",
+    "friendly_name": "X60 Max Ultra Complete Customized Cleaning"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_child_lock": {
+   "entity_id": "switch.x60_max_ultra_complete_child_lock",
+   "state": "on",
+   "attributes": {
+    "icon": "mdi:lock",
+    "friendly_name": "X60 Max Ultra Complete Child Lock"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_dnd": {
+   "entity_id": "switch.x60_max_ultra_complete_dnd",
+   "state": "off",
+   "attributes": {
+    "icon": "mdi:minus-circle-off-outline",
+    "friendly_name": "X60 Max Ultra Complete DnD"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_dnd_disable_resume_cleaning": {
+   "entity_id": "switch.x60_max_ultra_complete_dnd_disable_resume_cleaning",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:pause-box",
+    "friendly_name": "X60 Max Ultra Complete Disable Resume Cleaning"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_dnd_disable_auto_empty": {
+   "entity_id": "switch.x60_max_ultra_complete_dnd_disable_auto_empty",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:delete-off",
+    "friendly_name": "X60 Max Ultra Complete Disable Auto Empty"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_dnd_reduce_volume": {
+   "entity_id": "switch.x60_max_ultra_complete_dnd_reduce_volume",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:volume-minus",
+    "friendly_name": "X60 Max Ultra Complete Reduce Volume"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_multi_floor_map": {
+   "entity_id": "switch.x60_max_ultra_complete_multi_floor_map",
+   "state": "off",
+   "attributes": {
+    "icon": "mdi:layers-off",
+    "friendly_name": "X60 Max Ultra Complete Multi-Floor Map"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_self_clean": {
+   "entity_id": "switch.x60_max_ultra_complete_self_clean",
+   "state": "on",
+   "attributes": {
+    "value": 1,
+    "icon": "mdi:water-sync",
+    "friendly_name": "X60 Max Ultra Complete Self-Clean"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_auto_water_refilling": {
+   "entity_id": "switch.x60_max_ultra_complete_auto_water_refilling",
+   "state": "off",
+   "attributes": {
+    "icon": "mdi:water-boiler-off",
+    "friendly_name": "X60 Max Ultra Complete Auto Water Refilling"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_intelligent_recognition": {
+   "entity_id": "switch.x60_max_ultra_complete_intelligent_recognition",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:wifi-marker",
+    "friendly_name": "X60 Max Ultra Complete Intelligent Recognition"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_auto_drying": {
+   "entity_id": "switch.x60_max_ultra_complete_auto_drying",
+   "state": "on",
+   "attributes": {
+    "value": 1,
+    "icon": "mdi:weather-sunny",
+    "friendly_name": "X60 Max Ultra Complete Auto Drying"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_mop_washing_with_detergent": {
+   "entity_id": "switch.x60_max_ultra_complete_mop_washing_with_detergent",
+   "state": "on",
+   "attributes": {
+    "value": 1,
+    "icon": "mdi:hand-wash",
+    "friendly_name": "X60 Max Ultra Complete Mop-Washing With Detergent"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_mopping_with_detergent": {
+   "entity_id": "switch.x60_max_ultra_complete_mopping_with_detergent",
+   "state": "on",
+   "attributes": {
+    "icon": "mdi:hand-wash",
+    "friendly_name": "X60 Max Ultra Complete Mopping With Detergent"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_auto_mount_mop": {
+   "entity_id": "switch.x60_max_ultra_complete_auto_mount_mop",
+   "state": "on",
+   "attributes": {
+    "value": 1,
+    "icon": "mdi:google-circles-group",
+    "friendly_name": "X60 Max Ultra Complete Auto Mop Mounting"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_voice_assistant": {
+   "entity_id": "switch.x60_max_ultra_complete_voice_assistant",
+   "state": "on",
+   "attributes": {
+    "icon": "mdi:microphone-message",
+    "friendly_name": "X60 Max Ultra Complete Voice Assistant"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_ai_obstacle_detection": {
+   "entity_id": "switch.x60_max_ultra_complete_ai_obstacle_detection",
+   "state": "on",
+   "attributes": {
+    "value": true,
+    "icon": "mdi:robot",
+    "friendly_name": "X60 Max Ultra Complete AI Obstacle Detection"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_ai_obstacle_image_upload": {
+   "entity_id": "switch.x60_max_ultra_complete_ai_obstacle_image_upload",
+   "state": "off",
+   "attributes": {
+    "value": false,
+    "icon": "mdi:cloud-upload",
+    "friendly_name": "X60 Max Ultra Complete AI Obstacle Image Upload"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_ai_obstacle_picture": {
+   "entity_id": "switch.x60_max_ultra_complete_ai_obstacle_picture",
+   "state": "off",
+   "attributes": {
+    "value": false,
+    "icon": "mdi:camera-off",
+    "friendly_name": "X60 Max Ultra Complete Obstacle Pictures"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_ai_pet_detection": {
+   "entity_id": "switch.x60_max_ultra_complete_ai_pet_detection",
+   "state": "on",
+   "attributes": {
+    "value": true,
+    "icon": "mdi:dog-side",
+    "friendly_name": "X60 Max Ultra Complete Pet Detection"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_ai_furniture_detection": {
+   "entity_id": "switch.x60_max_ultra_complete_ai_furniture_detection",
+   "state": "on",
+   "attributes": {
+    "value": true,
+    "icon": "mdi:table-furniture",
+    "friendly_name": "X60 Max Ultra Complete AI Furniture Detection"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_ai_fluid_detection": {
+   "entity_id": "switch.x60_max_ultra_complete_ai_fluid_detection",
+   "state": "on",
+   "attributes": {
+    "value": true,
+    "icon": "mdi:water-outline",
+    "friendly_name": "X60 Max Ultra Complete AI Fluid Detection"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_fuzzy_obstacle_detection": {
+   "entity_id": "switch.x60_max_ultra_complete_fuzzy_obstacle_detection",
+   "state": "on",
+   "attributes": {
+    "icon": "mdi:blur-linear",
+    "friendly_name": "X60 Max Ultra Complete Fuzzy Obstacle Detection"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_pet_picture": {
+   "entity_id": "switch.x60_max_ultra_complete_pet_picture",
+   "state": "on",
+   "attributes": {
+    "icon": "mdi:cat",
+    "friendly_name": "X60 Max Ultra Complete Pet Picture"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_pet_focused_detection": {
+   "entity_id": "switch.x60_max_ultra_complete_pet_focused_detection",
+   "state": "off",
+   "attributes": {
+    "icon": "mdi:dog",
+    "friendly_name": "X60 Max Ultra Complete Pet Focused Detection"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_large_particles_boost": {
+   "entity_id": "switch.x60_max_ultra_complete_large_particles_boost",
+   "state": "on",
+   "attributes": {
+    "icon": "mdi:weather-dust",
+    "friendly_name": "X60 Max Ultra Complete Large Particles Boost"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_fill_light": {
+   "entity_id": "switch.x60_max_ultra_complete_fill_light",
+   "state": "on",
+   "attributes": {
+    "value": 1,
+    "icon": "mdi:lightbulb-on",
+    "friendly_name": "X60 Max Ultra Complete Camera Light"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_collision_avoidance": {
+   "entity_id": "switch.x60_max_ultra_complete_collision_avoidance",
+   "state": "on",
+   "attributes": {
+    "icon": "mdi:sign-direction",
+    "friendly_name": "X60 Max Ultra Complete Collision Avoidance"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_stain_avoidance": {
+   "entity_id": "switch.x60_max_ultra_complete_stain_avoidance",
+   "state": "off",
+   "attributes": {
+    "value": 1,
+    "icon": "mdi:liquid-spot",
+    "friendly_name": "X60 Max Ultra Complete Stain Avoidance"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_floor_direction_cleaning": {
+   "entity_id": "switch.x60_max_ultra_complete_floor_direction_cleaning",
+   "state": "off",
+   "attributes": {
+    "icon": "mdi:arrow-decision-auto",
+    "friendly_name": "X60 Max Ultra Complete Floor Direction Cleaning"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_intensive_carpet_cleaning": {
+   "entity_id": "switch.x60_max_ultra_complete_intensive_carpet_cleaning",
+   "state": "off",
+   "attributes": {
+    "icon": "mdi:creation",
+    "friendly_name": "X60 Max Ultra Complete Intensive Carpet Cleaning"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_side_reach": {
+   "entity_id": "switch.x60_max_ultra_complete_side_reach",
+   "state": "on",
+   "attributes": {
+    "icon": "mdi:selection-ellipse-arrow-inside",
+    "friendly_name": "X60 Max Ultra Complete Side Reach"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_mop_extend": {
+   "entity_id": "switch.x60_max_ultra_complete_mop_extend",
+   "state": "on",
+   "attributes": {
+    "value": 1,
+    "icon": "mdi:waves-arrow-right",
+    "friendly_name": "X60 Max Ultra Complete Mop Extend"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_gap_cleaning_extension": {
+   "entity_id": "switch.x60_max_ultra_complete_gap_cleaning_extension",
+   "state": "off",
+   "attributes": {
+    "icon": "mdi:plus-circle-multiple",
+    "friendly_name": "X60 Max Ultra Complete Gap Cleaning Extension"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_mopping_under_furnitures": {
+   "entity_id": "switch.x60_max_ultra_complete_mopping_under_furnitures",
+   "state": "off",
+   "attributes": {
+    "icon": "mdi:table-picnic",
+    "friendly_name": "X60 Max Ultra Complete Mopping Under Furnitures"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_off_peak_charging": {
+   "entity_id": "switch.x60_max_ultra_complete_off_peak_charging",
+   "state": "off",
+   "attributes": {
+    "value": "{\"enable\":false,\"startTime\":\"22:00\",\"endTime\":\"08:00\"}",
+    "icon": "mdi:battery-clock",
+    "friendly_name": "X60 Max Ultra Complete Off-Peak Charging"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_human_follow": {
+   "entity_id": "switch.x60_max_ultra_complete_human_follow",
+   "state": "off",
+   "attributes": {
+    "icon": "mdi:account-off",
+    "friendly_name": "X60 Max Ultra Complete Human Follow"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_max_suction_power": {
+   "entity_id": "switch.x60_max_ultra_complete_max_suction_power",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:weather-windy",
+    "friendly_name": "X60 Max Ultra Complete Max Suction Power"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_streaming_voice_prompt": {
+   "entity_id": "switch.x60_max_ultra_complete_streaming_voice_prompt",
+   "state": "on",
+   "attributes": {
+    "icon": "mdi:account-tie-voice",
+    "friendly_name": "X60 Max Ultra Complete Streaming Voice Prompt"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_clean_carpets_first": {
+   "entity_id": "switch.x60_max_ultra_complete_clean_carpets_first",
+   "state": "off",
+   "attributes": {
+    "icon": "mdi:order-bool-descending-variant",
+    "friendly_name": "X60 Max Ultra Complete Clean Carpets First"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_smart_mop_washing": {
+   "entity_id": "switch.x60_max_ultra_complete_smart_mop_washing",
+   "state": "off",
+   "attributes": {
+    "value": 0,
+    "icon": "mdi:hand-water",
+    "friendly_name": "X60 Max Ultra Complete Smart Mop Washing"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_hair_compression": {
+   "entity_id": "switch.x60_max_ultra_complete_hair_compression",
+   "state": "on",
+   "attributes": {
+    "icon": "mdi:arrow-collapse-vertical",
+    "friendly_name": "X60 Max Ultra Complete Hair Compression"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_side_brush_carpet_rotate": {
+   "entity_id": "switch.x60_max_ultra_complete_side_brush_carpet_rotate",
+   "state": "off",
+   "attributes": {
+    "icon": "mdi:format-rotate-90",
+    "friendly_name": "X60 Max Ultra Complete Side Brush Carpet Rotate"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_lift_chassis_on_carpet": {
+   "entity_id": "switch.x60_max_ultra_complete_lift_chassis_on_carpet",
+   "state": "off",
+   "attributes": {
+    "icon": "mdi:weather-moonset-up",
+    "friendly_name": "X60 Max Ultra Complete Lift Chassis on Carpet"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_ring_light_always_on": {
+   "entity_id": "switch.x60_max_ultra_complete_ring_light_always_on",
+   "state": "off",
+   "attributes": {
+    "icon": "mdi:light-recessed",
+    "friendly_name": "X60 Max Ultra Complete Ring Light Always On"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_obstacle_crossing": {
+   "entity_id": "switch.x60_max_ultra_complete_obstacle_crossing",
+   "state": "on",
+   "attributes": {
+    "icon": "mdi:boom-gate-arrow-up",
+    "friendly_name": "X60 Max Ultra Complete Synchronized Obstacle Crossing"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_dynamic_obstacle_cleaning": {
+   "entity_id": "switch.x60_max_ultra_complete_dynamic_obstacle_cleaning",
+   "state": "off",
+   "attributes": {
+    "icon": "mdi:map-marker-circle",
+    "friendly_name": "X60 Max Ultra Complete Dynamic Obstacle Cleaning"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_pressurized_cleaning": {
+   "entity_id": "switch.x60_max_ultra_complete_pressurized_cleaning",
+   "state": "on",
+   "attributes": {
+    "icon": "mdi:car-brake-low-pressure",
+    "friendly_name": "X60 Max Ultra Complete Pressurized Cleaning"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_lds_state": {
+   "entity_id": "switch.x60_max_ultra_complete_lds_state",
+   "state": "on",
+   "attributes": {
+    "icon": "mdi:chevron-down-circle",
+    "friendly_name": "X60 Max Ultra Complete LDS State"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "switch.x60_max_ultra_complete_camera_light_brightness_auto": {
+   "entity_id": "switch.x60_max_ultra_complete_camera_light_brightness_auto",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:brightness-auto",
+    "friendly_name": "X60 Max Ultra Complete Camera Light Brightness Auto"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "button.x60_max_ultra_complete_reset_main_brush": {
+   "entity_id": "button.x60_max_ultra_complete_reset_main_brush",
+   "state": "unknown",
+   "attributes": {
+    "icon": "mdi:car-turbocharger",
+    "friendly_name": "X60 Max Ultra Complete Reset Main Brush"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "button.x60_max_ultra_complete_reset_side_brush": {
+   "entity_id": "button.x60_max_ultra_complete_reset_side_brush",
+   "state": "unknown",
+   "attributes": {
+    "icon": "mdi:pinwheel-outline",
+    "friendly_name": "X60 Max Ultra Complete Reset Side Brush"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "button.x60_max_ultra_complete_reset_filter": {
+   "entity_id": "button.x60_max_ultra_complete_reset_filter",
+   "state": "unknown",
+   "attributes": {
+    "icon": "mdi:air-filter",
+    "friendly_name": "X60 Max Ultra Complete Reset Filter"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "button.x60_max_ultra_complete_reset_sensor": {
+   "entity_id": "button.x60_max_ultra_complete_reset_sensor",
+   "state": "unknown",
+   "attributes": {
+    "icon": "mdi:radar",
+    "friendly_name": "X60 Max Ultra Complete Reset Sensor"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "button.x60_max_ultra_complete_reset_wheel": {
+   "entity_id": "button.x60_max_ultra_complete_reset_wheel",
+   "state": "unknown",
+   "attributes": {
+    "icon": "mdi:tire",
+    "friendly_name": "X60 Max Ultra Complete Reset Wheel"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "button.x60_max_ultra_complete_start_auto_empty": {
+   "entity_id": "button.x60_max_ultra_complete_start_auto_empty",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:delete-off",
+    "friendly_name": "X60 Max Ultra Complete Start Auto Empty"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "button.x60_max_ultra_complete_clear_warning": {
+   "entity_id": "button.x60_max_ultra_complete_clear_warning",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:clipboard-check-outline",
+    "friendly_name": "X60 Max Ultra Complete Clear Warning"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "button.x60_max_ultra_complete_start_fast_mapping": {
+   "entity_id": "button.x60_max_ultra_complete_start_fast_mapping",
+   "state": "unknown",
+   "attributes": {
+    "icon": "mdi:map-plus",
+    "friendly_name": "X60 Max Ultra Complete Start Fast Mapping"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "button.x60_max_ultra_complete_self_clean": {
+   "entity_id": "button.x60_max_ultra_complete_self_clean",
+   "state": "unknown",
+   "attributes": {
+    "icon": "mdi:dishwasher-off",
+    "friendly_name": "X60 Max Ultra Complete Self Clean"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "button.x60_max_ultra_complete_manual_drying": {
+   "entity_id": "button.x60_max_ultra_complete_manual_drying",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:weather-sunny-off",
+    "friendly_name": "X60 Max Ultra Complete Manual Drying"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "button.x60_max_ultra_complete_water_tank_draining": {
+   "entity_id": "button.x60_max_ultra_complete_water_tank_draining",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:pump",
+    "friendly_name": "X60 Max Ultra Complete Water Tank Draining"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "button.x60_max_ultra_complete_empty_water_tank": {
+   "entity_id": "button.x60_max_ultra_complete_empty_water_tank",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:waves-arrow-up",
+    "friendly_name": "X60 Max Ultra Complete Empty Water Tank"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "button.x60_max_ultra_complete_base_station_self_repair": {
+   "entity_id": "button.x60_max_ultra_complete_base_station_self_repair",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:wrench-cog",
+    "friendly_name": "X60 Max Ultra Complete Base Station Self Repair"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "button.x60_max_ultra_complete_base_station_cleaning": {
+   "entity_id": "button.x60_max_ultra_complete_base_station_cleaning",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:car-wash",
+    "friendly_name": "X60 Max Ultra Complete Base Station Cleaning"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "button.x60_max_ultra_complete_start_recleaning": {
+   "entity_id": "button.x60_max_ultra_complete_start_recleaning",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:refresh-circle",
+    "friendly_name": "X60 Max Ultra Complete Start Re-Cleaning"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "button.x60_max_ultra_complete_reload_shortcuts": {
+   "entity_id": "button.x60_max_ultra_complete_reload_shortcuts",
+   "state": "unknown",
+   "attributes": {
+    "icon": "mdi:motion-play-outline",
+    "friendly_name": "X60 Max Ultra Complete Reload Shortcuts"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "button.x60_max_ultra_complete_backup_saved_map": {
+   "entity_id": "button.x60_max_ultra_complete_backup_saved_map",
+   "state": "unknown",
+   "attributes": {
+    "icon": "mdi:cloud-upload",
+    "friendly_name": "X60 Max Ultra Complete Backup Saved Map"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "number.x60_max_ultra_complete_volume": {
+   "entity_id": "number.x60_max_ultra_complete_volume",
+   "state": "54",
+   "attributes": {
+    "value": 54,
+    "unit_of_measurement": "%",
+    "icon": "mdi:volume-medium",
+    "friendly_name": "X60 Max Ultra Complete Volume",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "mode": "slider"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "number.x60_max_ultra_complete_self_clean_area": {
+   "entity_id": "number.x60_max_ultra_complete_self_clean_area",
+   "state": "unavailable",
+   "attributes": {
+    "unit_of_measurement": "m²",
+    "device_class": "area",
+    "icon": "mdi:texture-box",
+    "friendly_name": "X60 Max Ultra Complete Self-Clean Area",
+    "min": 10,
+    "max": 35,
+    "step": 1,
+    "mode": "slider"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "number.x60_max_ultra_complete_self_clean_time": {
+   "entity_id": "number.x60_max_ultra_complete_self_clean_time",
+   "state": "unavailable",
+   "attributes": {
+    "unit_of_measurement": "min",
+    "device_class": "duration",
+    "icon": "mdi:table-clock",
+    "friendly_name": "X60 Max Ultra Complete Self-Clean Time",
+    "min": 10,
+    "max": 50,
+    "step": 5,
+    "mode": "slider"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "number.x60_max_ultra_complete_camera_light_brightness": {
+   "entity_id": "number.x60_max_ultra_complete_camera_light_brightness",
+   "state": "unavailable",
+   "attributes": {
+    "unit_of_measurement": "%",
+    "icon": "mdi:brightness-percent",
+    "friendly_name": "X60 Max Ultra Complete Camera Light Brightness",
+    "min": 40,
+    "max": 100,
+    "step": 1,
+    "mode": "slider"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "number.x60_max_ultra_complete_wetness_level": {
+   "entity_id": "number.x60_max_ultra_complete_wetness_level",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:water",
+    "friendly_name": "X60 Max Ultra Complete Wetness",
+    "min": 1,
+    "max": 32,
+    "step": 1,
+    "mode": "slider"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_suction_level": {
+   "entity_id": "select.x60_max_ultra_complete_suction_level",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:fan-speed-1",
+    "friendly_name": "X60 Max Ultra Complete Suction Level",
+    "options": [
+     "quiet",
+     "standard",
+     "strong",
+     "turbo"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_cleaning_mode": {
+   "entity_id": "select.x60_max_ultra_complete_cleaning_mode",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:hydro-power",
+    "friendly_name": "X60 Max Ultra Complete Cleaning Mode",
+    "options": [
+     "sweeping",
+     "mopping",
+     "sweeping_and_mopping",
+     "mopping_after_sweeping"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_carpet_cleaning": {
+   "entity_id": "select.x60_max_ultra_complete_carpet_cleaning",
+   "state": "adaptation",
+   "attributes": {
+    "value": 2,
+    "icon": "mdi:close-box-outline",
+    "friendly_name": "X60 Max Ultra Complete Carpet Cleaning",
+    "options": [
+     "avoidance",
+     "adaptation",
+     "remove_mop",
+     "adaptation_without_route",
+     "vacuum_and_mop",
+     "ignore",
+     "cross"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_drying_time": {
+   "entity_id": "select.x60_max_ultra_complete_drying_time",
+   "state": "3h",
+   "attributes": {
+    "value": 3,
+    "icon": "mdi:sun-clock",
+    "friendly_name": "X60 Max Ultra Complete Drying Time",
+    "options": [
+     "silent",
+     "1h",
+     "2h",
+     "3h",
+     "4h",
+     "5h",
+     "6h",
+     "7h",
+     "8h"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_voice_assistant_language": {
+   "entity_id": "select.x60_max_ultra_complete_voice_assistant_language",
+   "state": "english",
+   "attributes": {
+    "value": "EN",
+    "icon": "mdi:translate-variant",
+    "friendly_name": "X60 Max Ultra Complete Voice Assistant Language",
+    "options": [
+     "default",
+     "english",
+     "german",
+     "chinese",
+     "russian",
+     "italian",
+     "french",
+     "korean"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_low_lying_area_frequency": {
+   "entity_id": "select.x60_max_ultra_complete_low_lying_area_frequency",
+   "state": "daily",
+   "attributes": {
+    "value": 1,
+    "icon": "mdi:priority-high",
+    "friendly_name": "X60 Max Ultra Complete Low-Lying Area Frequency",
+    "options": [
+     "weekly",
+     "daily"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_mop_pad_humidity": {
+   "entity_id": "select.x60_max_ultra_complete_mop_pad_humidity",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:water",
+    "friendly_name": "X60 Max Ultra Complete Mop Pad Humidity",
+    "options": [
+     "slightly_dry",
+     "moist",
+     "wet"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_mop_extend_frequency": {
+   "entity_id": "select.x60_max_ultra_complete_mop_extend_frequency",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:waves-arrow-right",
+    "friendly_name": "X60 Max Ultra Complete Mop Extend Frequency",
+    "options": [
+     "standard",
+     "intelligent",
+     "high"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_self_clean_frequency": {
+   "entity_id": "select.x60_max_ultra_complete_self_clean_frequency",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:texture-box",
+    "friendly_name": "X60 Max Ultra Complete Self-Clean Frequency",
+    "options": [
+     "by_area",
+     "by_time",
+     "by_room",
+     "intelligent"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_auto_recleaning": {
+   "entity_id": "select.x60_max_ultra_complete_auto_recleaning",
+   "state": "in_deep_mode",
+   "attributes": {
+    "value": 1,
+    "icon": "mdi:repeat-variant",
+    "friendly_name": "X60 Max Ultra Complete Auto Re-Cleaning",
+    "options": [
+     "off",
+     "in_deep_mode",
+     "in_all_modes"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_auto_rewashing": {
+   "entity_id": "select.x60_max_ultra_complete_auto_rewashing",
+   "state": "in_all_modes",
+   "attributes": {
+    "value": 2,
+    "icon": "mdi:archive-refresh",
+    "friendly_name": "X60 Max Ultra Complete Auto Re-Washing",
+    "options": [
+     "off",
+     "in_deep_mode",
+     "in_all_modes"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_cleaning_route": {
+   "entity_id": "select.x60_max_ultra_complete_cleaning_route",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:sine-wave",
+    "friendly_name": "X60 Max Ultra Complete Route",
+    "options": [
+     "quick",
+     "standard",
+     "intensive",
+     "deep"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_battery_charge_level": {
+   "entity_id": "select.x60_max_ultra_complete_battery_charge_level",
+   "state": "100%",
+   "attributes": {
+    "value": 100,
+    "icon": "mdi:battery-heart-variant",
+    "friendly_name": "X60 Max Ultra Complete Battery Charge Level",
+    "options": [
+     "80%",
+     "90%",
+     "100%"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_cleangenius": {
+   "entity_id": "select.x60_max_ultra_complete_cleangenius",
+   "state": "routine_cleaning",
+   "attributes": {
+    "value": 1,
+    "icon": "mdi:atom",
+    "friendly_name": "X60 Max Ultra Complete CleanGenius",
+    "options": [
+     "off",
+     "routine_cleaning",
+     "deep_cleaning"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_cleangenius_mode": {
+   "entity_id": "select.x60_max_ultra_complete_cleangenius_mode",
+   "state": "vacuum_and_mop",
+   "attributes": {
+    "value": 2,
+    "icon": "mdi:atom",
+    "friendly_name": "X60 Max Ultra Complete CleanGenius Mode",
+    "options": [
+     "vacuum_and_mop",
+     "mop_after_vacuum"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_water_temperature": {
+   "entity_id": "select.x60_max_ultra_complete_water_temperature",
+   "state": "warm",
+   "attributes": {
+    "value": 2,
+    "icon": "mdi:water-thermometer",
+    "friendly_name": "X60 Max Ultra Complete Water Temperature",
+    "options": [
+     "normal",
+     "mild",
+     "warm",
+     "hot",
+     "max"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_auto_lds_coverage": {
+   "entity_id": "select.x60_max_ultra_complete_auto_lds_coverage",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:elevator",
+    "friendly_name": "X60 Max Ultra Complete Auto Lds Coverage",
+    "options": [
+     "off",
+     "security",
+     "extreme"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_auto_empty_mode": {
+   "entity_id": "select.x60_max_ultra_complete_auto_empty_mode",
+   "state": "high_frequency",
+   "attributes": {
+    "value": 2,
+    "icon": "mdi:auto-upload",
+    "friendly_name": "X60 Max Ultra Complete Auto-Empty Mode",
+    "options": [
+     "off",
+     "standard",
+     "high_frequency",
+     "low_frequency",
+     "custom_frequency",
+     "intelligent"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_washing_mode": {
+   "entity_id": "select.x60_max_ultra_complete_washing_mode",
+   "state": "standard",
+   "attributes": {
+    "value": 1,
+    "icon": "mdi:water-opacity",
+    "friendly_name": "X60 Max Ultra Complete Mop Washing Mode",
+    "options": [
+     "smart",
+     "light",
+     "standard",
+     "deep",
+     "ultra_washing"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_map_rotation": {
+   "entity_id": "select.x60_max_ultra_complete_map_rotation",
+   "state": "0",
+   "attributes": {
+    "unit_of_measurement": "°",
+    "icon": "mdi:crop-rotate",
+    "friendly_name": "X60 Max Ultra Complete Map Rotation",
+    "options": [
+     "0",
+     "90",
+     "180",
+     "270"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_selected_map": {
+   "entity_id": "select.x60_max_ultra_complete_selected_map",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:map-check",
+    "friendly_name": "X60 Max Ultra Complete Selected Map",
+    "options": []
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "camera.x60_max_ultra_complete_map": {
+   "entity_id": "camera.x60_max_ultra_complete_map",
+   "state": "2026-01-15 09:00:00",
+   "attributes": {
+    "charger_position": {
+     "x": 2500,
+     "y": 2200,
+     "a": 270
+    },
+    "map_id": 2,
+    "saved_map_id": 1,
+    "virtual_walls": [],
+    "passable_thresholds": [],
+    "impassable_thresholds": [],
+    "ramps": [],
+    "low_lying_areas": [],
+    "no_go_areas": [],
+    "no_mopping_areas": [],
+    "carpets": [],
+    "deleted_carpets": [],
+    "detected_carpets": [],
+    "curtains": [],
+    "is_empty": false,
+    "map_index": 1,
+    "startup_method": "Through App",
+    "dust_collection_count": 1,
+    "mop_wash_count": 2,
+    "icon": "mdi:map",
+    "friendly_name": "X60 Max Ultra Complete Current Map",
+    "calibration_points": [
+     {
+      "vacuum": {
+       "x": 0,
+       "y": 0
+      },
+      "map": {
+       "x": 540,
+       "y": 230
+      }
+     },
+     {
+      "vacuum": {
+       "x": 1000,
+       "y": 0
+      },
+      "map": {
+       "x": 620,
+       "y": 230
+      }
+     },
+     {
+      "vacuum": {
+       "x": 0,
+       "y": 1000
+      },
+      "map": {
+       "x": 540,
+       "y": 150
+      }
+     }
+    ],
+    "rooms": {
+     "10": {
+      "x0": -2700,
+      "y0": -1650,
+      "x1": 2900,
+      "y1": 2550,
+      "room_id": 10,
+      "name": "Living room",
+      "icon": "mdi:sofa-outline"
+     },
+     "3": {
+      "x0": -6600,
+      "y0": 400,
+      "x1": -2700,
+      "y1": 2550,
+      "room_id": 3,
+      "name": "Kitchen",
+      "icon": "mdi:chef-hat"
+     },
+     "12": {
+      "x0": -6600,
+      "y0": -1650,
+      "x1": -2700,
+      "y1": 400,
+      "room_id": 12,
+      "name": "Dining room",
+      "icon": "mdi:silverware-fork-knife"
+     },
+     "7": {
+      "x0": -2700,
+      "y0": -5300,
+      "x1": 1500,
+      "y1": -1650,
+      "room_id": 7,
+      "name": "Bedroom",
+      "icon": "mdi:bed-outline"
+     },
+     "4": {
+      "x0": 1500,
+      "y0": -5300,
+      "x1": 3200,
+      "y1": -3000,
+      "room_id": 4,
+      "name": "Laundry",
+      "icon": "mdi:washing-machine"
+     },
+     "1": {
+      "x0": 1500,
+      "y0": -3000,
+      "x1": 3200,
+      "y1": -1650,
+      "room_id": 1,
+      "name": "Storage",
+      "icon": "mdi:package-variant"
+     },
+     "9": {
+      "x0": -6600,
+      "y0": -5300,
+      "x1": -4200,
+      "y1": -1650,
+      "room_id": 9,
+      "name": "Office",
+      "icon": "mdi:desk"
+     },
+     "2": {
+      "x0": -4200,
+      "y0": -5300,
+      "x1": -2700,
+      "y1": -3200,
+      "room_id": 2,
+      "name": "Bathroom",
+      "icon": "mdi:toilet"
+     }
+    },
+    "robot_position": {
+     "x": 2500,
+     "y": 2000,
+     "a": 270
+    },
+    "entity_picture": "map-placeholder.svg?v=1",
+    "cleaning_history_picture": {
+     "1: 01/15 09:00 - Room cleaning (Completed)": "map-placeholder.svg?h=1",
+     "2: 01/14 14:00 - Cleaning (Completed)": "map-placeholder.svg?h=2",
+     "3: 01/13 19:00 - Room cleaning (Completed)": "map-placeholder.svg?h=3"
+    }
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "time.x60_max_ultra_complete_dnd_start": {
+   "entity_id": "time.x60_max_ultra_complete_dnd_start",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:clock-start",
+    "friendly_name": "X60 Max Ultra Complete DnD Start Time"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "time.x60_max_ultra_complete_dnd_end": {
+   "entity_id": "time.x60_max_ultra_complete_dnd_end",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:clock-end",
+    "friendly_name": "X60 Max Ultra Complete DnD End Time"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "time.x60_max_ultra_complete_off_peak_charging_start": {
+   "entity_id": "time.x60_max_ultra_complete_off_peak_charging_start",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:battery-lock-open",
+    "friendly_name": "X60 Max Ultra Complete Off-Peak Start Time"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "time.x60_max_ultra_complete_off_peak_charging_end": {
+   "entity_id": "time.x60_max_ultra_complete_off_peak_charging_end",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:battery-lock",
+    "friendly_name": "X60 Max Ultra Complete Off-Peak End Time"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "number.x60_max_ultra_complete_room_1_wetness_level": {
+   "entity_id": "number.x60_max_ultra_complete_room_1_wetness_level",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:water",
+    "friendly_name": "X60 Max Ultra Complete Wetness Storage",
+    "min": 1,
+    "max": 32,
+    "step": 1,
+    "mode": "slider"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "number.x60_max_ultra_complete_room_2_wetness_level": {
+   "entity_id": "number.x60_max_ultra_complete_room_2_wetness_level",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:water",
+    "friendly_name": "X60 Max Ultra Complete Wetness Bathroom",
+    "min": 1,
+    "max": 32,
+    "step": 1,
+    "mode": "slider"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "number.x60_max_ultra_complete_room_3_wetness_level": {
+   "entity_id": "number.x60_max_ultra_complete_room_3_wetness_level",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:water",
+    "friendly_name": "X60 Max Ultra Complete Wetness Kitchen",
+    "min": 1,
+    "max": 32,
+    "step": 1,
+    "mode": "slider"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "number.x60_max_ultra_complete_room_4_wetness_level": {
+   "entity_id": "number.x60_max_ultra_complete_room_4_wetness_level",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:water",
+    "friendly_name": "X60 Max Ultra Complete Wetness Laundry",
+    "min": 1,
+    "max": 32,
+    "step": 1,
+    "mode": "slider"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "number.x60_max_ultra_complete_room_7_wetness_level": {
+   "entity_id": "number.x60_max_ultra_complete_room_7_wetness_level",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:water",
+    "friendly_name": "X60 Max Ultra Complete Wetness Bedroom",
+    "min": 1,
+    "max": 32,
+    "step": 1,
+    "mode": "slider"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "number.x60_max_ultra_complete_room_9_wetness_level": {
+   "entity_id": "number.x60_max_ultra_complete_room_9_wetness_level",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:water",
+    "friendly_name": "X60 Max Ultra Complete Wetness Office",
+    "min": 1,
+    "max": 32,
+    "step": 1,
+    "mode": "slider"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "number.x60_max_ultra_complete_room_10_wetness_level": {
+   "entity_id": "number.x60_max_ultra_complete_room_10_wetness_level",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:water",
+    "friendly_name": "X60 Max Ultra Complete Wetness Living room",
+    "min": 1,
+    "max": 32,
+    "step": 1,
+    "mode": "slider"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "number.x60_max_ultra_complete_room_12_wetness_level": {
+   "entity_id": "number.x60_max_ultra_complete_room_12_wetness_level",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:water",
+    "friendly_name": "X60 Max Ultra Complete Wetness Dining room",
+    "min": 1,
+    "max": 32,
+    "step": 1,
+    "mode": "slider"
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_1_suction_level": {
+   "entity_id": "select.x60_max_ultra_complete_room_1_suction_level",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:fan-speed-1",
+    "friendly_name": "X60 Max Ultra Complete Suction Level Storage",
+    "options": [
+     "quiet",
+     "standard",
+     "strong",
+     "turbo"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_1_mop_pad_humidity": {
+   "entity_id": "select.x60_max_ultra_complete_room_1_mop_pad_humidity",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:water",
+    "friendly_name": "X60 Max Ultra Complete Mop Pad Humidity Storage",
+    "options": [
+     "slightly_dry",
+     "moist",
+     "wet"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_1_cleaning_mode": {
+   "entity_id": "select.x60_max_ultra_complete_room_1_cleaning_mode",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:hydro-power",
+    "friendly_name": "X60 Max Ultra Complete Cleaning Mode Storage",
+    "options": [
+     "sweeping",
+     "mopping",
+     "sweeping_and_mopping",
+     "mopping_after_sweeping"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_1_cleaning_times": {
+   "entity_id": "select.x60_max_ultra_complete_room_1_cleaning_times",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:home-floor-1",
+    "friendly_name": "X60 Max Ultra Complete Cleaning Times Storage",
+    "options": [
+     "1x",
+     "2x",
+     "3x"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_1_cleaning_route": {
+   "entity_id": "select.x60_max_ultra_complete_room_1_cleaning_route",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:sine-wave",
+    "friendly_name": "X60 Max Ultra Complete Route Storage",
+    "options": [
+     "quick",
+     "standard",
+     "intensive",
+     "deep"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_1_order": {
+   "entity_id": "select.x60_max_ultra_complete_room_1_order",
+   "state": "unknown",
+   "attributes": {
+    "icon": "mdi:hanger",
+    "friendly_name": "X60 Max Ultra Complete Order Storage",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_1_floor_material": {
+   "entity_id": "select.x60_max_ultra_complete_room_1_floor_material",
+   "state": "tile",
+   "attributes": {
+    "value": 2,
+    "icon": "mdi:apps",
+    "friendly_name": "X60 Max Ultra Complete Floor Material Storage",
+    "options": [
+     "none",
+     "tile",
+     "wood",
+     "low_pile_carpet",
+     "medium_pile_carpet",
+     "carpet"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_1_floor_material_direction": {
+   "entity_id": "select.x60_max_ultra_complete_room_1_floor_material_direction",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:arrow-top-left-bottom-right-bold",
+    "friendly_name": "X60 Max Ultra Complete Floor Direction Storage",
+    "options": [
+     "vertical",
+     "horizontal"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_1_visibility": {
+   "entity_id": "select.x60_max_ultra_complete_room_1_visibility",
+   "state": "visible",
+   "attributes": {
+    "value": 1,
+    "icon": "mdi:eye-check",
+    "friendly_name": "X60 Max Ultra Complete Visibility Storage",
+    "options": [
+     "visible",
+     "hidden"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_1_name": {
+   "entity_id": "select.x60_max_ultra_complete_room_1_name",
+   "state": "Storage",
+   "attributes": {
+    "room_id": 1,
+    "index": 0,
+    "type": 10,
+    "icon": "mdi:hanger",
+    "friendly_name": "X60 Max Ultra Complete Room 1 Name",
+    "options": [
+     "Storage",
+     "Bathroom",
+     "Kitchen",
+     "Laundry",
+     "Bedroom",
+     "Office",
+     "Living room",
+     "Dining room"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_2_suction_level": {
+   "entity_id": "select.x60_max_ultra_complete_room_2_suction_level",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:fan-speed-1",
+    "friendly_name": "X60 Max Ultra Complete Suction Level Bathroom",
+    "options": [
+     "quiet",
+     "standard",
+     "strong",
+     "turbo"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_2_mop_pad_humidity": {
+   "entity_id": "select.x60_max_ultra_complete_room_2_mop_pad_humidity",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:water",
+    "friendly_name": "X60 Max Ultra Complete Mop Pad Humidity Bathroom",
+    "options": [
+     "slightly_dry",
+     "moist",
+     "wet"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_2_cleaning_mode": {
+   "entity_id": "select.x60_max_ultra_complete_room_2_cleaning_mode",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:hydro-power",
+    "friendly_name": "X60 Max Ultra Complete Cleaning Mode Bathroom",
+    "options": [
+     "sweeping",
+     "mopping",
+     "sweeping_and_mopping",
+     "mopping_after_sweeping"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_2_cleaning_times": {
+   "entity_id": "select.x60_max_ultra_complete_room_2_cleaning_times",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:home-floor-1",
+    "friendly_name": "X60 Max Ultra Complete Cleaning Times Bathroom",
+    "options": [
+     "1x",
+     "2x",
+     "3x"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_2_cleaning_route": {
+   "entity_id": "select.x60_max_ultra_complete_room_2_cleaning_route",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:sine-wave",
+    "friendly_name": "X60 Max Ultra Complete Route Bathroom",
+    "options": [
+     "quick",
+     "standard",
+     "intensive",
+     "deep"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_2_order": {
+   "entity_id": "select.x60_max_ultra_complete_room_2_order",
+   "state": "unknown",
+   "attributes": {
+    "icon": "mdi:toilet",
+    "friendly_name": "X60 Max Ultra Complete Order Bathroom",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_2_floor_material": {
+   "entity_id": "select.x60_max_ultra_complete_room_2_floor_material",
+   "state": "tile",
+   "attributes": {
+    "value": 2,
+    "icon": "mdi:apps",
+    "friendly_name": "X60 Max Ultra Complete Floor Material Bathroom",
+    "options": [
+     "none",
+     "tile",
+     "wood",
+     "low_pile_carpet",
+     "medium_pile_carpet",
+     "carpet"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_2_floor_material_direction": {
+   "entity_id": "select.x60_max_ultra_complete_room_2_floor_material_direction",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:arrow-top-left-bottom-right-bold",
+    "friendly_name": "X60 Max Ultra Complete Floor Direction Bathroom",
+    "options": [
+     "vertical",
+     "horizontal"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_2_visibility": {
+   "entity_id": "select.x60_max_ultra_complete_room_2_visibility",
+   "state": "visible",
+   "attributes": {
+    "value": 1,
+    "icon": "mdi:eye-check",
+    "friendly_name": "X60 Max Ultra Complete Visibility Bathroom",
+    "options": [
+     "visible",
+     "hidden"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_2_name": {
+   "entity_id": "select.x60_max_ultra_complete_room_2_name",
+   "state": "Bathroom",
+   "attributes": {
+    "room_id": 2,
+    "index": 0,
+    "type": 6,
+    "icon": "mdi:toilet",
+    "friendly_name": "X60 Max Ultra Complete Room 2 Name",
+    "options": [
+     "Storage",
+     "Bathroom",
+     "Kitchen",
+     "Laundry",
+     "Bedroom",
+     "Office",
+     "Living room",
+     "Dining room"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_3_suction_level": {
+   "entity_id": "select.x60_max_ultra_complete_room_3_suction_level",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:fan-speed-1",
+    "friendly_name": "X60 Max Ultra Complete Suction Level Kitchen",
+    "options": [
+     "quiet",
+     "standard",
+     "strong",
+     "turbo"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_3_mop_pad_humidity": {
+   "entity_id": "select.x60_max_ultra_complete_room_3_mop_pad_humidity",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:water",
+    "friendly_name": "X60 Max Ultra Complete Mop Pad Humidity Kitchen",
+    "options": [
+     "slightly_dry",
+     "moist",
+     "wet"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_3_cleaning_mode": {
+   "entity_id": "select.x60_max_ultra_complete_room_3_cleaning_mode",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:hydro-power",
+    "friendly_name": "X60 Max Ultra Complete Cleaning Mode Kitchen",
+    "options": [
+     "sweeping",
+     "mopping",
+     "sweeping_and_mopping",
+     "mopping_after_sweeping"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_3_cleaning_times": {
+   "entity_id": "select.x60_max_ultra_complete_room_3_cleaning_times",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:home-floor-1",
+    "friendly_name": "X60 Max Ultra Complete Cleaning Times Kitchen",
+    "options": [
+     "1x",
+     "2x",
+     "3x"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_3_cleaning_route": {
+   "entity_id": "select.x60_max_ultra_complete_room_3_cleaning_route",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:sine-wave",
+    "friendly_name": "X60 Max Ultra Complete Route Kitchen",
+    "options": [
+     "quick",
+     "standard",
+     "intensive",
+     "deep"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_3_order": {
+   "entity_id": "select.x60_max_ultra_complete_room_3_order",
+   "state": "unknown",
+   "attributes": {
+    "icon": "mdi:chef-hat",
+    "friendly_name": "X60 Max Ultra Complete Order Kitchen",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_3_floor_material": {
+   "entity_id": "select.x60_max_ultra_complete_room_3_floor_material",
+   "state": "tile",
+   "attributes": {
+    "value": 2,
+    "icon": "mdi:apps",
+    "friendly_name": "X60 Max Ultra Complete Floor Material Kitchen",
+    "options": [
+     "none",
+     "tile",
+     "wood",
+     "low_pile_carpet",
+     "medium_pile_carpet",
+     "carpet"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_3_floor_material_direction": {
+   "entity_id": "select.x60_max_ultra_complete_room_3_floor_material_direction",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:arrow-top-left-bottom-right-bold",
+    "friendly_name": "X60 Max Ultra Complete Floor Direction Kitchen",
+    "options": [
+     "vertical",
+     "horizontal"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_3_visibility": {
+   "entity_id": "select.x60_max_ultra_complete_room_3_visibility",
+   "state": "visible",
+   "attributes": {
+    "value": 1,
+    "icon": "mdi:eye-check",
+    "friendly_name": "X60 Max Ultra Complete Visibility Kitchen",
+    "options": [
+     "visible",
+     "hidden"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_3_name": {
+   "entity_id": "select.x60_max_ultra_complete_room_3_name",
+   "state": "Kitchen",
+   "attributes": {
+    "room_id": 3,
+    "index": 0,
+    "type": 4,
+    "icon": "mdi:chef-hat",
+    "friendly_name": "X60 Max Ultra Complete Room 3 Name",
+    "options": [
+     "Storage",
+     "Bathroom",
+     "Kitchen",
+     "Laundry",
+     "Bedroom",
+     "Office",
+     "Living room",
+     "Dining room"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_4_suction_level": {
+   "entity_id": "select.x60_max_ultra_complete_room_4_suction_level",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:fan-speed-1",
+    "friendly_name": "X60 Max Ultra Complete Suction Level Laundry",
+    "options": [
+     "quiet",
+     "standard",
+     "strong",
+     "turbo"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_4_mop_pad_humidity": {
+   "entity_id": "select.x60_max_ultra_complete_room_4_mop_pad_humidity",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:water",
+    "friendly_name": "X60 Max Ultra Complete Mop Pad Humidity Laundry",
+    "options": [
+     "slightly_dry",
+     "moist",
+     "wet"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_4_cleaning_mode": {
+   "entity_id": "select.x60_max_ultra_complete_room_4_cleaning_mode",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:hydro-power",
+    "friendly_name": "X60 Max Ultra Complete Cleaning Mode Laundry",
+    "options": [
+     "sweeping",
+     "mopping",
+     "sweeping_and_mopping",
+     "mopping_after_sweeping"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_4_cleaning_times": {
+   "entity_id": "select.x60_max_ultra_complete_room_4_cleaning_times",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:home-floor-1",
+    "friendly_name": "X60 Max Ultra Complete Cleaning Times Laundry",
+    "options": [
+     "1x",
+     "2x",
+     "3x"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_4_cleaning_route": {
+   "entity_id": "select.x60_max_ultra_complete_room_4_cleaning_route",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:sine-wave",
+    "friendly_name": "X60 Max Ultra Complete Route Laundry",
+    "options": [
+     "quick",
+     "standard",
+     "intensive",
+     "deep"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_4_order": {
+   "entity_id": "select.x60_max_ultra_complete_room_4_order",
+   "state": "unknown",
+   "attributes": {
+    "icon": "mdi:home-outline",
+    "friendly_name": "X60 Max Ultra Complete Order Laundry",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_4_floor_material": {
+   "entity_id": "select.x60_max_ultra_complete_room_4_floor_material",
+   "state": "tile",
+   "attributes": {
+    "value": 2,
+    "icon": "mdi:apps",
+    "friendly_name": "X60 Max Ultra Complete Floor Material Laundry",
+    "options": [
+     "none",
+     "tile",
+     "wood",
+     "low_pile_carpet",
+     "medium_pile_carpet",
+     "carpet"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_4_floor_material_direction": {
+   "entity_id": "select.x60_max_ultra_complete_room_4_floor_material_direction",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:arrow-top-left-bottom-right-bold",
+    "friendly_name": "X60 Max Ultra Complete Floor Direction Laundry",
+    "options": [
+     "vertical",
+     "horizontal"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_4_visibility": {
+   "entity_id": "select.x60_max_ultra_complete_room_4_visibility",
+   "state": "visible",
+   "attributes": {
+    "value": 1,
+    "icon": "mdi:eye-check",
+    "friendly_name": "X60 Max Ultra Complete Visibility Laundry",
+    "options": [
+     "visible",
+     "hidden"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_4_name": {
+   "entity_id": "select.x60_max_ultra_complete_room_4_name",
+   "state": "Laundry",
+   "attributes": {
+    "room_id": 4,
+    "index": 0,
+    "type": 0,
+    "icon": "mdi:home-outline",
+    "friendly_name": "X60 Max Ultra Complete Room 4 Name",
+    "options": [
+     "Storage",
+     "Bathroom",
+     "Kitchen",
+     "Laundry",
+     "Bedroom",
+     "Office",
+     "Living room",
+     "Dining room"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_7_suction_level": {
+   "entity_id": "select.x60_max_ultra_complete_room_7_suction_level",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:fan-speed-1",
+    "friendly_name": "X60 Max Ultra Complete Suction Level Bedroom",
+    "options": [
+     "quiet",
+     "standard",
+     "strong",
+     "turbo"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_7_mop_pad_humidity": {
+   "entity_id": "select.x60_max_ultra_complete_room_7_mop_pad_humidity",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:water",
+    "friendly_name": "X60 Max Ultra Complete Mop Pad Humidity Bedroom",
+    "options": [
+     "slightly_dry",
+     "moist",
+     "wet"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_7_cleaning_mode": {
+   "entity_id": "select.x60_max_ultra_complete_room_7_cleaning_mode",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:hydro-power",
+    "friendly_name": "X60 Max Ultra Complete Cleaning Mode Bedroom",
+    "options": [
+     "sweeping",
+     "mopping",
+     "sweeping_and_mopping",
+     "mopping_after_sweeping"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_7_cleaning_times": {
+   "entity_id": "select.x60_max_ultra_complete_room_7_cleaning_times",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:home-floor-1",
+    "friendly_name": "X60 Max Ultra Complete Cleaning Times Bedroom",
+    "options": [
+     "1x",
+     "2x",
+     "3x"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_7_cleaning_route": {
+   "entity_id": "select.x60_max_ultra_complete_room_7_cleaning_route",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:sine-wave",
+    "friendly_name": "X60 Max Ultra Complete Route Bedroom",
+    "options": [
+     "quick",
+     "standard",
+     "intensive",
+     "deep"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_7_order": {
+   "entity_id": "select.x60_max_ultra_complete_room_7_order",
+   "state": "unknown",
+   "attributes": {
+    "icon": "mdi:bed-king-outline",
+    "friendly_name": "X60 Max Ultra Complete Order Bedroom",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_7_floor_material": {
+   "entity_id": "select.x60_max_ultra_complete_room_7_floor_material",
+   "state": "tile",
+   "attributes": {
+    "value": 2,
+    "icon": "mdi:apps",
+    "friendly_name": "X60 Max Ultra Complete Floor Material Bedroom",
+    "options": [
+     "none",
+     "tile",
+     "wood",
+     "low_pile_carpet",
+     "medium_pile_carpet",
+     "carpet"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_7_floor_material_direction": {
+   "entity_id": "select.x60_max_ultra_complete_room_7_floor_material_direction",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:arrow-top-left-bottom-right-bold",
+    "friendly_name": "X60 Max Ultra Complete Floor Direction Bedroom",
+    "options": [
+     "vertical",
+     "horizontal"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_7_visibility": {
+   "entity_id": "select.x60_max_ultra_complete_room_7_visibility",
+   "state": "visible",
+   "attributes": {
+    "value": 1,
+    "icon": "mdi:eye-check",
+    "friendly_name": "X60 Max Ultra Complete Visibility Bedroom",
+    "options": [
+     "visible",
+     "hidden"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_7_name": {
+   "entity_id": "select.x60_max_ultra_complete_room_7_name",
+   "state": "Bedroom",
+   "attributes": {
+    "room_id": 7,
+    "index": 0,
+    "type": 2,
+    "icon": "mdi:bed-king-outline",
+    "friendly_name": "X60 Max Ultra Complete Room 7 Name",
+    "options": [
+     "Storage",
+     "Bathroom",
+     "Kitchen",
+     "Laundry",
+     "Bedroom",
+     "Office",
+     "Living room",
+     "Dining room"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_9_suction_level": {
+   "entity_id": "select.x60_max_ultra_complete_room_9_suction_level",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:fan-speed-1",
+    "friendly_name": "X60 Max Ultra Complete Suction Level Office",
+    "options": [
+     "quiet",
+     "standard",
+     "strong",
+     "turbo"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_9_mop_pad_humidity": {
+   "entity_id": "select.x60_max_ultra_complete_room_9_mop_pad_humidity",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:water",
+    "friendly_name": "X60 Max Ultra Complete Mop Pad Humidity Office",
+    "options": [
+     "slightly_dry",
+     "moist",
+     "wet"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_9_cleaning_mode": {
+   "entity_id": "select.x60_max_ultra_complete_room_9_cleaning_mode",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:hydro-power",
+    "friendly_name": "X60 Max Ultra Complete Cleaning Mode Office",
+    "options": [
+     "sweeping",
+     "mopping",
+     "sweeping_and_mopping",
+     "mopping_after_sweeping"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_9_cleaning_times": {
+   "entity_id": "select.x60_max_ultra_complete_room_9_cleaning_times",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:home-floor-1",
+    "friendly_name": "X60 Max Ultra Complete Cleaning Times Office",
+    "options": [
+     "1x",
+     "2x",
+     "3x"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_9_cleaning_route": {
+   "entity_id": "select.x60_max_ultra_complete_room_9_cleaning_route",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:sine-wave",
+    "friendly_name": "X60 Max Ultra Complete Route Office",
+    "options": [
+     "quick",
+     "standard",
+     "intensive",
+     "deep"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_9_order": {
+   "entity_id": "select.x60_max_ultra_complete_room_9_order",
+   "state": "unknown",
+   "attributes": {
+    "icon": "mdi:home-outline",
+    "friendly_name": "X60 Max Ultra Complete Order Office",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_9_floor_material": {
+   "entity_id": "select.x60_max_ultra_complete_room_9_floor_material",
+   "state": "tile",
+   "attributes": {
+    "value": 2,
+    "icon": "mdi:apps",
+    "friendly_name": "X60 Max Ultra Complete Floor Material Office",
+    "options": [
+     "none",
+     "tile",
+     "wood",
+     "low_pile_carpet",
+     "medium_pile_carpet",
+     "carpet"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_9_floor_material_direction": {
+   "entity_id": "select.x60_max_ultra_complete_room_9_floor_material_direction",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:arrow-top-left-bottom-right-bold",
+    "friendly_name": "X60 Max Ultra Complete Floor Direction Office",
+    "options": [
+     "vertical",
+     "horizontal"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_9_visibility": {
+   "entity_id": "select.x60_max_ultra_complete_room_9_visibility",
+   "state": "visible",
+   "attributes": {
+    "value": 1,
+    "icon": "mdi:eye-check",
+    "friendly_name": "X60 Max Ultra Complete Visibility Office",
+    "options": [
+     "visible",
+     "hidden"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_9_name": {
+   "entity_id": "select.x60_max_ultra_complete_room_9_name",
+   "state": "Office",
+   "attributes": {
+    "room_id": 9,
+    "index": 0,
+    "type": 0,
+    "icon": "mdi:home-outline",
+    "friendly_name": "X60 Max Ultra Complete Room 9 Name",
+    "options": [
+     "Storage",
+     "Bathroom",
+     "Kitchen",
+     "Laundry",
+     "Bedroom",
+     "Office",
+     "Living room",
+     "Dining room"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_10_suction_level": {
+   "entity_id": "select.x60_max_ultra_complete_room_10_suction_level",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:fan-speed-1",
+    "friendly_name": "X60 Max Ultra Complete Suction Level Living room",
+    "options": [
+     "quiet",
+     "standard",
+     "strong",
+     "turbo"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_10_mop_pad_humidity": {
+   "entity_id": "select.x60_max_ultra_complete_room_10_mop_pad_humidity",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:water",
+    "friendly_name": "X60 Max Ultra Complete Mop Pad Humidity Living room",
+    "options": [
+     "slightly_dry",
+     "moist",
+     "wet"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_10_cleaning_mode": {
+   "entity_id": "select.x60_max_ultra_complete_room_10_cleaning_mode",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:hydro-power",
+    "friendly_name": "X60 Max Ultra Complete Cleaning Mode Living room",
+    "options": [
+     "sweeping",
+     "mopping",
+     "sweeping_and_mopping",
+     "mopping_after_sweeping"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_10_cleaning_times": {
+   "entity_id": "select.x60_max_ultra_complete_room_10_cleaning_times",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:home-floor-1",
+    "friendly_name": "X60 Max Ultra Complete Cleaning Times Living room",
+    "options": [
+     "1x",
+     "2x",
+     "3x"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_10_cleaning_route": {
+   "entity_id": "select.x60_max_ultra_complete_room_10_cleaning_route",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:sine-wave",
+    "friendly_name": "X60 Max Ultra Complete Route Living room",
+    "options": [
+     "quick",
+     "standard",
+     "intensive",
+     "deep"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_10_order": {
+   "entity_id": "select.x60_max_ultra_complete_room_10_order",
+   "state": "unknown",
+   "attributes": {
+    "icon": "mdi:sofa-outline",
+    "friendly_name": "X60 Max Ultra Complete Order Living room",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_10_floor_material": {
+   "entity_id": "select.x60_max_ultra_complete_room_10_floor_material",
+   "state": "wood",
+   "attributes": {
+    "value": 1,
+    "icon": "mdi:pine-tree-box",
+    "friendly_name": "X60 Max Ultra Complete Floor Material Living room",
+    "options": [
+     "none",
+     "tile",
+     "wood",
+     "low_pile_carpet",
+     "medium_pile_carpet",
+     "carpet"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_10_floor_material_direction": {
+   "entity_id": "select.x60_max_ultra_complete_room_10_floor_material_direction",
+   "state": "horizontal",
+   "attributes": {
+    "value": 0,
+    "icon": "mdi:swap-horizontal-bold",
+    "friendly_name": "X60 Max Ultra Complete Floor Direction Living room",
+    "options": [
+     "vertical",
+     "horizontal"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_10_visibility": {
+   "entity_id": "select.x60_max_ultra_complete_room_10_visibility",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:eye-check",
+    "friendly_name": "X60 Max Ultra Complete Visibility Living room",
+    "options": [
+     "visible",
+     "hidden"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_10_name": {
+   "entity_id": "select.x60_max_ultra_complete_room_10_name",
+   "state": "Living room",
+   "attributes": {
+    "room_id": 10,
+    "index": 0,
+    "type": 1,
+    "icon": "mdi:sofa-outline",
+    "friendly_name": "X60 Max Ultra Complete Room 10 Name",
+    "options": [
+     "Storage",
+     "Bathroom",
+     "Kitchen",
+     "Laundry",
+     "Bedroom",
+     "Office",
+     "Living room",
+     "Dining room"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_12_suction_level": {
+   "entity_id": "select.x60_max_ultra_complete_room_12_suction_level",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:fan-speed-1",
+    "friendly_name": "X60 Max Ultra Complete Suction Level Dining room",
+    "options": [
+     "quiet",
+     "standard",
+     "strong",
+     "turbo"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_12_mop_pad_humidity": {
+   "entity_id": "select.x60_max_ultra_complete_room_12_mop_pad_humidity",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:water",
+    "friendly_name": "X60 Max Ultra Complete Mop Pad Humidity Dining room",
+    "options": [
+     "slightly_dry",
+     "moist",
+     "wet"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_12_cleaning_mode": {
+   "entity_id": "select.x60_max_ultra_complete_room_12_cleaning_mode",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:hydro-power",
+    "friendly_name": "X60 Max Ultra Complete Cleaning Mode Dining room",
+    "options": [
+     "sweeping",
+     "mopping",
+     "sweeping_and_mopping",
+     "mopping_after_sweeping"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_12_cleaning_times": {
+   "entity_id": "select.x60_max_ultra_complete_room_12_cleaning_times",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:home-floor-1",
+    "friendly_name": "X60 Max Ultra Complete Cleaning Times Dining room",
+    "options": [
+     "1x",
+     "2x",
+     "3x"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_12_cleaning_route": {
+   "entity_id": "select.x60_max_ultra_complete_room_12_cleaning_route",
+   "state": "unavailable",
+   "attributes": {
+    "icon": "mdi:sine-wave",
+    "friendly_name": "X60 Max Ultra Complete Route Dining room",
+    "options": [
+     "quick",
+     "standard",
+     "intensive",
+     "deep"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_12_order": {
+   "entity_id": "select.x60_max_ultra_complete_room_12_order",
+   "state": "unknown",
+   "attributes": {
+    "icon": "mdi:room-service-outline",
+    "friendly_name": "X60 Max Ultra Complete Order Dining room",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_12_floor_material": {
+   "entity_id": "select.x60_max_ultra_complete_room_12_floor_material",
+   "state": "wood",
+   "attributes": {
+    "value": 1,
+    "icon": "mdi:pine-tree-box",
+    "friendly_name": "X60 Max Ultra Complete Floor Material Dining room",
+    "options": [
+     "none",
+     "tile",
+     "wood",
+     "low_pile_carpet",
+     "medium_pile_carpet",
+     "carpet"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_12_floor_material_direction": {
+   "entity_id": "select.x60_max_ultra_complete_room_12_floor_material_direction",
+   "state": "horizontal",
+   "attributes": {
+    "value": 0,
+    "icon": "mdi:swap-horizontal-bold",
+    "friendly_name": "X60 Max Ultra Complete Floor Direction Dining room",
+    "options": [
+     "vertical",
+     "horizontal"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_12_visibility": {
+   "entity_id": "select.x60_max_ultra_complete_room_12_visibility",
+   "state": "visible",
+   "attributes": {
+    "value": 1,
+    "icon": "mdi:eye-check",
+    "friendly_name": "X60 Max Ultra Complete Visibility Dining room",
+    "options": [
+     "visible",
+     "hidden"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "select.x60_max_ultra_complete_room_12_name": {
+   "entity_id": "select.x60_max_ultra_complete_room_12_name",
+   "state": "Dining room",
+   "attributes": {
+    "room_id": 12,
+    "index": 0,
+    "type": 5,
+    "icon": "mdi:room-service-outline",
+    "friendly_name": "X60 Max Ultra Complete Room 12 Name",
+    "options": [
+     "Storage",
+     "Bathroom",
+     "Kitchen",
+     "Laundry",
+     "Bedroom",
+     "Office",
+     "Living room",
+     "Dining room"
+    ]
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  },
+  "camera.x60_max_ultra_complete_map_1": {
+   "entity_id": "camera.x60_max_ultra_complete_map_1",
+   "state": "2026-01-15 09:00:00",
+   "attributes": {
+    "charger_position": {
+     "x": 2500,
+     "y": 2200,
+     "a": 270
+    },
+    "custom_name": "Home",
+    "map_id": 1,
+    "map_name": "Home",
+    "virtual_walls": [],
+    "passable_thresholds": [],
+    "impassable_thresholds": [],
+    "ramps": [],
+    "low_lying_areas": [],
+    "no_go_areas": [],
+    "no_mopping_areas": [],
+    "carpets": [],
+    "deleted_carpets": [],
+    "detected_carpets": [],
+    "curtains": [],
+    "is_empty": false,
+    "map_index": 1,
+    "recovery_map_list": [],
+    "icon": "mdi:map-search",
+    "friendly_name": "X60 Max Ultra Complete Saved Map Home",
+    "entity_picture": "map-placeholder.svg?v=2",
+    "selected": true,
+    "dust_collection_count": 1,
+    "mop_wash_count": 2
+   },
+   "last_changed": "2026-01-15T09:00:00+00:00",
+   "last_updated": "2026-01-15T09:00:00+00:00"
+  }
+ },
+ "entities": {
+  "vacuum.x60_max_ultra_complete": {
+   "entity_id": "vacuum.x60_max_ultra_complete",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "dreame_vacuum",
+   "entity_category": null
+  },
+  "sensor.x60_max_ultra_complete_cleaning_time": {
+   "entity_id": "sensor.x60_max_ultra_complete_cleaning_time",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleaning_time",
+   "entity_category": null
+  },
+  "sensor.x60_max_ultra_complete_mapping_time": {
+   "entity_id": "sensor.x60_max_ultra_complete_mapping_time",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "mapping_time",
+   "entity_category": null
+  },
+  "sensor.x60_max_ultra_complete_cleaned_area": {
+   "entity_id": "sensor.x60_max_ultra_complete_cleaned_area",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleaned_area",
+   "entity_category": null
+  },
+  "sensor.x60_max_ultra_complete_state": {
+   "entity_id": "sensor.x60_max_ultra_complete_state",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "state",
+   "entity_category": null
+  },
+  "sensor.x60_max_ultra_complete_status": {
+   "entity_id": "sensor.x60_max_ultra_complete_status",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "status",
+   "entity_category": null
+  },
+  "sensor.x60_max_ultra_complete_relocation_status": {
+   "entity_id": "sensor.x60_max_ultra_complete_relocation_status",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "relocation_status",
+   "entity_category": null
+  },
+  "sensor.x60_max_ultra_complete_task_status": {
+   "entity_id": "sensor.x60_max_ultra_complete_task_status",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "task_status",
+   "entity_category": null
+  },
+  "sensor.x60_max_ultra_complete_mop_pad": {
+   "entity_id": "sensor.x60_max_ultra_complete_mop_pad",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "mop_pad",
+   "entity_category": null
+  },
+  "sensor.x60_max_ultra_complete_dust_collection": {
+   "entity_id": "sensor.x60_max_ultra_complete_dust_collection",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "dust_collection",
+   "entity_category": null
+  },
+  "sensor.x60_max_ultra_complete_auto_empty_status": {
+   "entity_id": "sensor.x60_max_ultra_complete_auto_empty_status",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "auto_empty_status",
+   "entity_category": null
+  },
+  "sensor.x60_max_ultra_complete_self_wash_base_status": {
+   "entity_id": "sensor.x60_max_ultra_complete_self_wash_base_status",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "self_wash_base_status",
+   "entity_category": null
+  },
+  "sensor.x60_max_ultra_complete_low_water_warning": {
+   "entity_id": "sensor.x60_max_ultra_complete_low_water_warning",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "low_water_warning",
+   "entity_category": null
+  },
+  "sensor.x60_max_ultra_complete_drainage_status": {
+   "entity_id": "sensor.x60_max_ultra_complete_drainage_status",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "drainage_status",
+   "entity_category": null
+  },
+  "sensor.x60_max_ultra_complete_task_type": {
+   "entity_id": "sensor.x60_max_ultra_complete_task_type",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "task_type",
+   "entity_category": null
+  },
+  "sensor.x60_max_ultra_complete_stream_status": {
+   "entity_id": "sensor.x60_max_ultra_complete_stream_status",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "stream_status",
+   "entity_category": null
+  },
+  "sensor.x60_max_ultra_complete_error": {
+   "entity_id": "sensor.x60_max_ultra_complete_error",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "error",
+   "entity_category": null
+  },
+  "sensor.x60_max_ultra_complete_charging_status": {
+   "entity_id": "sensor.x60_max_ultra_complete_charging_status",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "charging_status",
+   "entity_category": null
+  },
+  "sensor.x60_max_ultra_complete_battery_level": {
+   "entity_id": "sensor.x60_max_ultra_complete_battery_level",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "battery_level",
+   "entity_category": null
+  },
+  "sensor.x60_max_ultra_complete_main_brush_left": {
+   "entity_id": "sensor.x60_max_ultra_complete_main_brush_left",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "main_brush_left",
+   "entity_category": "diagnostic"
+  },
+  "sensor.x60_max_ultra_complete_main_brush_time_left": {
+   "entity_id": "sensor.x60_max_ultra_complete_main_brush_time_left",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "main_brush_time_left",
+   "entity_category": "diagnostic"
+  },
+  "sensor.x60_max_ultra_complete_side_brush_left": {
+   "entity_id": "sensor.x60_max_ultra_complete_side_brush_left",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "side_brush_left",
+   "entity_category": "diagnostic"
+  },
+  "sensor.x60_max_ultra_complete_side_brush_time_left": {
+   "entity_id": "sensor.x60_max_ultra_complete_side_brush_time_left",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "side_brush_time_left",
+   "entity_category": "diagnostic"
+  },
+  "sensor.x60_max_ultra_complete_filter_left": {
+   "entity_id": "sensor.x60_max_ultra_complete_filter_left",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "filter_left",
+   "entity_category": "diagnostic"
+  },
+  "sensor.x60_max_ultra_complete_filter_time_left": {
+   "entity_id": "sensor.x60_max_ultra_complete_filter_time_left",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "filter_time_left",
+   "entity_category": "diagnostic"
+  },
+  "sensor.x60_max_ultra_complete_sensor_dirty_left": {
+   "entity_id": "sensor.x60_max_ultra_complete_sensor_dirty_left",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "sensor_dirty_left",
+   "entity_category": "diagnostic"
+  },
+  "sensor.x60_max_ultra_complete_sensor_dirty_time_left": {
+   "entity_id": "sensor.x60_max_ultra_complete_sensor_dirty_time_left",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "sensor_dirty_time_left",
+   "entity_category": "diagnostic"
+  },
+  "sensor.x60_max_ultra_complete_wheel_dirty_left": {
+   "entity_id": "sensor.x60_max_ultra_complete_wheel_dirty_left",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "wheel_dirty_left",
+   "entity_category": "diagnostic"
+  },
+  "sensor.x60_max_ultra_complete_wheel_dirty_time_left": {
+   "entity_id": "sensor.x60_max_ultra_complete_wheel_dirty_time_left",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "wheel_dirty_time_left",
+   "entity_category": "diagnostic"
+  },
+  "sensor.x60_max_ultra_complete_first_cleaning_date": {
+   "entity_id": "sensor.x60_max_ultra_complete_first_cleaning_date",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "first_cleaning_date",
+   "entity_category": "diagnostic"
+  },
+  "sensor.x60_max_ultra_complete_total_cleaning_time": {
+   "entity_id": "sensor.x60_max_ultra_complete_total_cleaning_time",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "total_cleaning_time",
+   "entity_category": "diagnostic"
+  },
+  "sensor.x60_max_ultra_complete_cleaning_count": {
+   "entity_id": "sensor.x60_max_ultra_complete_cleaning_count",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleaning_count",
+   "entity_category": "diagnostic"
+  },
+  "sensor.x60_max_ultra_complete_total_cleaned_area": {
+   "entity_id": "sensor.x60_max_ultra_complete_total_cleaned_area",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "total_cleaned_area",
+   "entity_category": "diagnostic"
+  },
+  "sensor.x60_max_ultra_complete_clean_water_tank_status": {
+   "entity_id": "sensor.x60_max_ultra_complete_clean_water_tank_status",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "clean_water_tank_status",
+   "entity_category": "diagnostic"
+  },
+  "sensor.x60_max_ultra_complete_dirty_water_tank_status": {
+   "entity_id": "sensor.x60_max_ultra_complete_dirty_water_tank_status",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "dirty_water_tank_status",
+   "entity_category": "diagnostic"
+  },
+  "sensor.x60_max_ultra_complete_dust_bag_status": {
+   "entity_id": "sensor.x60_max_ultra_complete_dust_bag_status",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "dust_bag_status",
+   "entity_category": "diagnostic"
+  },
+  "sensor.x60_max_ultra_complete_detergent_status": {
+   "entity_id": "sensor.x60_max_ultra_complete_detergent_status",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "detergent_status",
+   "entity_category": "diagnostic"
+  },
+  "sensor.x60_max_ultra_complete_station_drainage_status": {
+   "entity_id": "sensor.x60_max_ultra_complete_station_drainage_status",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "station_drainage_status",
+   "entity_category": "diagnostic"
+  },
+  "sensor.x60_max_ultra_complete_hot_water_status": {
+   "entity_id": "sensor.x60_max_ultra_complete_hot_water_status",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "hot_water_status",
+   "entity_category": "diagnostic"
+  },
+  "sensor.x60_max_ultra_complete_current_room": {
+   "entity_id": "sensor.x60_max_ultra_complete_current_room",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "current_room",
+   "entity_category": null
+  },
+  "sensor.x60_max_ultra_complete_cleaning_history": {
+   "entity_id": "sensor.x60_max_ultra_complete_cleaning_history",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleaning_history",
+   "entity_category": "diagnostic"
+  },
+  "sensor.x60_max_ultra_complete_cruising_history": {
+   "entity_id": "sensor.x60_max_ultra_complete_cruising_history",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cruising_history",
+   "entity_category": "diagnostic"
+  },
+  "sensor.x60_max_ultra_complete_cleaning_progress": {
+   "entity_id": "sensor.x60_max_ultra_complete_cleaning_progress",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleaning_progress",
+   "entity_category": null
+  },
+  "sensor.x60_max_ultra_complete_drying_progress": {
+   "entity_id": "sensor.x60_max_ultra_complete_drying_progress",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "drying_progress",
+   "entity_category": null
+  },
+  "sensor.x60_max_ultra_complete_drying_left": {
+   "entity_id": "sensor.x60_max_ultra_complete_drying_left",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "drying_left",
+   "entity_category": null
+  },
+  "sensor.x60_max_ultra_complete_firmware_version": {
+   "entity_id": "sensor.x60_max_ultra_complete_firmware_version",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "firmware_version",
+   "entity_category": "diagnostic"
+  },
+  "binary_sensor.x60_max_ultra_complete_charging_state": {
+   "entity_id": "binary_sensor.x60_max_ultra_complete_charging_state",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "charging_state",
+   "entity_category": null
+  },
+  "binary_sensor.x60_max_ultra_complete_lds_status": {
+   "entity_id": "binary_sensor.x60_max_ultra_complete_lds_status",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "lds_status",
+   "entity_category": null
+  },
+  "binary_sensor.x60_max_ultra_complete_problem": {
+   "entity_id": "binary_sensor.x60_max_ultra_complete_problem",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "problem",
+   "entity_category": "diagnostic"
+  },
+  "binary_sensor.x60_max_ultra_complete_maintenance": {
+   "entity_id": "binary_sensor.x60_max_ultra_complete_maintenance",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "maintenance",
+   "entity_category": "diagnostic"
+  },
+  "switch.x60_max_ultra_complete_resume_cleaning": {
+   "entity_id": "switch.x60_max_ultra_complete_resume_cleaning",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "resume_cleaning",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_carpet_boost": {
+   "entity_id": "switch.x60_max_ultra_complete_carpet_boost",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "carpet_boost",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_obstacle_avoidance": {
+   "entity_id": "switch.x60_max_ultra_complete_obstacle_avoidance",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "obstacle_avoidance",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_customized_cleaning": {
+   "entity_id": "switch.x60_max_ultra_complete_customized_cleaning",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "customized_cleaning",
+   "entity_category": null
+  },
+  "switch.x60_max_ultra_complete_child_lock": {
+   "entity_id": "switch.x60_max_ultra_complete_child_lock",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "child_lock",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_dnd": {
+   "entity_id": "switch.x60_max_ultra_complete_dnd",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "dnd",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_dnd_disable_resume_cleaning": {
+   "entity_id": "switch.x60_max_ultra_complete_dnd_disable_resume_cleaning",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "dnd_disable_resume_cleaning",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_dnd_disable_auto_empty": {
+   "entity_id": "switch.x60_max_ultra_complete_dnd_disable_auto_empty",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "dnd_disable_auto_empty",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_dnd_reduce_volume": {
+   "entity_id": "switch.x60_max_ultra_complete_dnd_reduce_volume",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "dnd_reduce_volume",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_multi_floor_map": {
+   "entity_id": "switch.x60_max_ultra_complete_multi_floor_map",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "multi_floor_map",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_self_clean": {
+   "entity_id": "switch.x60_max_ultra_complete_self_clean",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "self_clean",
+   "entity_category": null
+  },
+  "switch.x60_max_ultra_complete_auto_water_refilling": {
+   "entity_id": "switch.x60_max_ultra_complete_auto_water_refilling",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "auto_water_refilling",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_intelligent_recognition": {
+   "entity_id": "switch.x60_max_ultra_complete_intelligent_recognition",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "intelligent_recognition",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_auto_drying": {
+   "entity_id": "switch.x60_max_ultra_complete_auto_drying",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "auto_drying",
+   "entity_category": null
+  },
+  "switch.x60_max_ultra_complete_mop_washing_with_detergent": {
+   "entity_id": "switch.x60_max_ultra_complete_mop_washing_with_detergent",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "mop_washing_with_detergent",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_mopping_with_detergent": {
+   "entity_id": "switch.x60_max_ultra_complete_mopping_with_detergent",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "mopping_with_detergent",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_auto_mount_mop": {
+   "entity_id": "switch.x60_max_ultra_complete_auto_mount_mop",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "auto_mount_mop",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_voice_assistant": {
+   "entity_id": "switch.x60_max_ultra_complete_voice_assistant",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "voice_assistant",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_ai_obstacle_detection": {
+   "entity_id": "switch.x60_max_ultra_complete_ai_obstacle_detection",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "ai_obstacle_detection",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_ai_obstacle_image_upload": {
+   "entity_id": "switch.x60_max_ultra_complete_ai_obstacle_image_upload",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "ai_obstacle_image_upload",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_ai_obstacle_picture": {
+   "entity_id": "switch.x60_max_ultra_complete_ai_obstacle_picture",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "ai_obstacle_picture",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_ai_pet_detection": {
+   "entity_id": "switch.x60_max_ultra_complete_ai_pet_detection",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "ai_pet_detection",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_ai_furniture_detection": {
+   "entity_id": "switch.x60_max_ultra_complete_ai_furniture_detection",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "ai_furniture_detection",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_ai_fluid_detection": {
+   "entity_id": "switch.x60_max_ultra_complete_ai_fluid_detection",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "ai_fluid_detection",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_fuzzy_obstacle_detection": {
+   "entity_id": "switch.x60_max_ultra_complete_fuzzy_obstacle_detection",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "fuzzy_obstacle_detection",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_pet_picture": {
+   "entity_id": "switch.x60_max_ultra_complete_pet_picture",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "pet_picture",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_pet_focused_detection": {
+   "entity_id": "switch.x60_max_ultra_complete_pet_focused_detection",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "pet_focused_detection",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_large_particles_boost": {
+   "entity_id": "switch.x60_max_ultra_complete_large_particles_boost",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "large_particles_boost",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_fill_light": {
+   "entity_id": "switch.x60_max_ultra_complete_fill_light",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "fill_light",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_collision_avoidance": {
+   "entity_id": "switch.x60_max_ultra_complete_collision_avoidance",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "collision_avoidance",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_stain_avoidance": {
+   "entity_id": "switch.x60_max_ultra_complete_stain_avoidance",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "stain_avoidance",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_floor_direction_cleaning": {
+   "entity_id": "switch.x60_max_ultra_complete_floor_direction_cleaning",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "floor_direction_cleaning",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_intensive_carpet_cleaning": {
+   "entity_id": "switch.x60_max_ultra_complete_intensive_carpet_cleaning",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "intensive_carpet_cleaning",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_side_reach": {
+   "entity_id": "switch.x60_max_ultra_complete_side_reach",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "side_reach",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_mop_extend": {
+   "entity_id": "switch.x60_max_ultra_complete_mop_extend",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "mop_extend",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_gap_cleaning_extension": {
+   "entity_id": "switch.x60_max_ultra_complete_gap_cleaning_extension",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "gap_cleaning_extension",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_mopping_under_furnitures": {
+   "entity_id": "switch.x60_max_ultra_complete_mopping_under_furnitures",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "mopping_under_furnitures",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_off_peak_charging": {
+   "entity_id": "switch.x60_max_ultra_complete_off_peak_charging",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "off_peak_charging",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_human_follow": {
+   "entity_id": "switch.x60_max_ultra_complete_human_follow",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "human_follow",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_max_suction_power": {
+   "entity_id": "switch.x60_max_ultra_complete_max_suction_power",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "max_suction_power",
+   "entity_category": null
+  },
+  "switch.x60_max_ultra_complete_streaming_voice_prompt": {
+   "entity_id": "switch.x60_max_ultra_complete_streaming_voice_prompt",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "streaming_voice_prompt",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_clean_carpets_first": {
+   "entity_id": "switch.x60_max_ultra_complete_clean_carpets_first",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "clean_carpets_first",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_smart_mop_washing": {
+   "entity_id": "switch.x60_max_ultra_complete_smart_mop_washing",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "smart_mop_washing",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_hair_compression": {
+   "entity_id": "switch.x60_max_ultra_complete_hair_compression",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "hair_compression",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_side_brush_carpet_rotate": {
+   "entity_id": "switch.x60_max_ultra_complete_side_brush_carpet_rotate",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "side_brush_carpet_rotate",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_lift_chassis_on_carpet": {
+   "entity_id": "switch.x60_max_ultra_complete_lift_chassis_on_carpet",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "lift_chassis_on_carpet",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_ring_light_always_on": {
+   "entity_id": "switch.x60_max_ultra_complete_ring_light_always_on",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "ring_light_always_on",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_obstacle_crossing": {
+   "entity_id": "switch.x60_max_ultra_complete_obstacle_crossing",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "obstacle_crossing",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_dynamic_obstacle_cleaning": {
+   "entity_id": "switch.x60_max_ultra_complete_dynamic_obstacle_cleaning",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "dynamic_obstacle_cleaning",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_pressurized_cleaning": {
+   "entity_id": "switch.x60_max_ultra_complete_pressurized_cleaning",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "pressurized_cleaning",
+   "entity_category": "config"
+  },
+  "switch.x60_max_ultra_complete_lds_state": {
+   "entity_id": "switch.x60_max_ultra_complete_lds_state",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "lds_state",
+   "entity_category": "diagnostic"
+  },
+  "switch.x60_max_ultra_complete_camera_light_brightness_auto": {
+   "entity_id": "switch.x60_max_ultra_complete_camera_light_brightness_auto",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "camera_light_brightness_auto",
+   "entity_category": "config"
+  },
+  "button.x60_max_ultra_complete_reset_main_brush": {
+   "entity_id": "button.x60_max_ultra_complete_reset_main_brush",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "reset_main_brush",
+   "entity_category": "diagnostic"
+  },
+  "button.x60_max_ultra_complete_reset_side_brush": {
+   "entity_id": "button.x60_max_ultra_complete_reset_side_brush",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "reset_side_brush",
+   "entity_category": "diagnostic"
+  },
+  "button.x60_max_ultra_complete_reset_filter": {
+   "entity_id": "button.x60_max_ultra_complete_reset_filter",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "reset_filter",
+   "entity_category": "diagnostic"
+  },
+  "button.x60_max_ultra_complete_reset_sensor": {
+   "entity_id": "button.x60_max_ultra_complete_reset_sensor",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "reset_sensor",
+   "entity_category": "diagnostic"
+  },
+  "button.x60_max_ultra_complete_reset_wheel": {
+   "entity_id": "button.x60_max_ultra_complete_reset_wheel",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "reset_wheel",
+   "entity_category": "diagnostic"
+  },
+  "button.x60_max_ultra_complete_start_auto_empty": {
+   "entity_id": "button.x60_max_ultra_complete_start_auto_empty",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "start_auto_empty",
+   "entity_category": null
+  },
+  "button.x60_max_ultra_complete_clear_warning": {
+   "entity_id": "button.x60_max_ultra_complete_clear_warning",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "clear_warning",
+   "entity_category": "diagnostic"
+  },
+  "button.x60_max_ultra_complete_start_fast_mapping": {
+   "entity_id": "button.x60_max_ultra_complete_start_fast_mapping",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "start_fast_mapping",
+   "entity_category": "config"
+  },
+  "button.x60_max_ultra_complete_self_clean": {
+   "entity_id": "button.x60_max_ultra_complete_self_clean",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "self_clean",
+   "entity_category": null
+  },
+  "button.x60_max_ultra_complete_manual_drying": {
+   "entity_id": "button.x60_max_ultra_complete_manual_drying",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "manual_drying",
+   "entity_category": null
+  },
+  "button.x60_max_ultra_complete_water_tank_draining": {
+   "entity_id": "button.x60_max_ultra_complete_water_tank_draining",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "water_tank_draining",
+   "entity_category": "diagnostic"
+  },
+  "button.x60_max_ultra_complete_empty_water_tank": {
+   "entity_id": "button.x60_max_ultra_complete_empty_water_tank",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "empty_water_tank",
+   "entity_category": "diagnostic"
+  },
+  "button.x60_max_ultra_complete_base_station_self_repair": {
+   "entity_id": "button.x60_max_ultra_complete_base_station_self_repair",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "base_station_self_repair",
+   "entity_category": "diagnostic"
+  },
+  "button.x60_max_ultra_complete_base_station_cleaning": {
+   "entity_id": "button.x60_max_ultra_complete_base_station_cleaning",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "base_station_cleaning",
+   "entity_category": "diagnostic"
+  },
+  "button.x60_max_ultra_complete_start_recleaning": {
+   "entity_id": "button.x60_max_ultra_complete_start_recleaning",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "start_recleaning",
+   "entity_category": null
+  },
+  "button.x60_max_ultra_complete_reload_shortcuts": {
+   "entity_id": "button.x60_max_ultra_complete_reload_shortcuts",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "reload_shortcuts",
+   "entity_category": "diagnostic"
+  },
+  "button.x60_max_ultra_complete_backup_saved_map": {
+   "entity_id": "button.x60_max_ultra_complete_backup_saved_map",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "backup_saved_map",
+   "entity_category": "diagnostic"
+  },
+  "number.x60_max_ultra_complete_volume": {
+   "entity_id": "number.x60_max_ultra_complete_volume",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "volume",
+   "entity_category": "config"
+  },
+  "number.x60_max_ultra_complete_self_clean_area": {
+   "entity_id": "number.x60_max_ultra_complete_self_clean_area",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "self_clean_area",
+   "entity_category": null
+  },
+  "number.x60_max_ultra_complete_self_clean_time": {
+   "entity_id": "number.x60_max_ultra_complete_self_clean_time",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "self_clean_time",
+   "entity_category": null
+  },
+  "number.x60_max_ultra_complete_camera_light_brightness": {
+   "entity_id": "number.x60_max_ultra_complete_camera_light_brightness",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "camera_light_brightness",
+   "entity_category": "config"
+  },
+  "number.x60_max_ultra_complete_wetness_level": {
+   "entity_id": "number.x60_max_ultra_complete_wetness_level",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "wetness_level",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_suction_level": {
+   "entity_id": "select.x60_max_ultra_complete_suction_level",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "suction_level",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_cleaning_mode": {
+   "entity_id": "select.x60_max_ultra_complete_cleaning_mode",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleaning_mode",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_carpet_cleaning": {
+   "entity_id": "select.x60_max_ultra_complete_carpet_cleaning",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "carpet_cleaning",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_drying_time": {
+   "entity_id": "select.x60_max_ultra_complete_drying_time",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "drying_time",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_voice_assistant_language": {
+   "entity_id": "select.x60_max_ultra_complete_voice_assistant_language",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "voice_assistant_language",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_low_lying_area_frequency": {
+   "entity_id": "select.x60_max_ultra_complete_low_lying_area_frequency",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "low_lying_area_frequency",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_mop_pad_humidity": {
+   "entity_id": "select.x60_max_ultra_complete_mop_pad_humidity",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "mop_pad_humidity",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_mop_extend_frequency": {
+   "entity_id": "select.x60_max_ultra_complete_mop_extend_frequency",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "mop_extend_frequency",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_self_clean_frequency": {
+   "entity_id": "select.x60_max_ultra_complete_self_clean_frequency",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "self_clean_frequency",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_auto_recleaning": {
+   "entity_id": "select.x60_max_ultra_complete_auto_recleaning",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "auto_recleaning",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_auto_rewashing": {
+   "entity_id": "select.x60_max_ultra_complete_auto_rewashing",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "auto_rewashing",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_cleaning_route": {
+   "entity_id": "select.x60_max_ultra_complete_cleaning_route",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleaning_route",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_battery_charge_level": {
+   "entity_id": "select.x60_max_ultra_complete_battery_charge_level",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "battery_charge_level",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_cleangenius": {
+   "entity_id": "select.x60_max_ultra_complete_cleangenius",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleangenius",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_cleangenius_mode": {
+   "entity_id": "select.x60_max_ultra_complete_cleangenius_mode",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleangenius_mode",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_water_temperature": {
+   "entity_id": "select.x60_max_ultra_complete_water_temperature",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "water_temperature",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_auto_lds_coverage": {
+   "entity_id": "select.x60_max_ultra_complete_auto_lds_coverage",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "auto_lds_coverage",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_auto_empty_mode": {
+   "entity_id": "select.x60_max_ultra_complete_auto_empty_mode",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "auto_empty_mode",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_washing_mode": {
+   "entity_id": "select.x60_max_ultra_complete_washing_mode",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "washing_mode",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_map_rotation": {
+   "entity_id": "select.x60_max_ultra_complete_map_rotation",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "map_rotation",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_selected_map": {
+   "entity_id": "select.x60_max_ultra_complete_selected_map",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "selected_map",
+   "entity_category": null
+  },
+  "camera.x60_max_ultra_complete_map": {
+   "entity_id": "camera.x60_max_ultra_complete_map",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "map",
+   "entity_category": null
+  },
+  "time.x60_max_ultra_complete_dnd_start": {
+   "entity_id": "time.x60_max_ultra_complete_dnd_start",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "dnd_start",
+   "entity_category": "config"
+  },
+  "time.x60_max_ultra_complete_dnd_end": {
+   "entity_id": "time.x60_max_ultra_complete_dnd_end",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "dnd_end",
+   "entity_category": "config"
+  },
+  "time.x60_max_ultra_complete_off_peak_charging_start": {
+   "entity_id": "time.x60_max_ultra_complete_off_peak_charging_start",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "off_peak_charging_start",
+   "entity_category": "config"
+  },
+  "time.x60_max_ultra_complete_off_peak_charging_end": {
+   "entity_id": "time.x60_max_ultra_complete_off_peak_charging_end",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "off_peak_charging_end",
+   "entity_category": "config"
+  },
+  "number.x60_max_ultra_complete_room_1_wetness_level": {
+   "entity_id": "number.x60_max_ultra_complete_room_1_wetness_level",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "wetness_level",
+   "entity_category": null
+  },
+  "number.x60_max_ultra_complete_room_2_wetness_level": {
+   "entity_id": "number.x60_max_ultra_complete_room_2_wetness_level",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "wetness_level",
+   "entity_category": null
+  },
+  "number.x60_max_ultra_complete_room_3_wetness_level": {
+   "entity_id": "number.x60_max_ultra_complete_room_3_wetness_level",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "wetness_level",
+   "entity_category": null
+  },
+  "number.x60_max_ultra_complete_room_4_wetness_level": {
+   "entity_id": "number.x60_max_ultra_complete_room_4_wetness_level",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "wetness_level",
+   "entity_category": null
+  },
+  "number.x60_max_ultra_complete_room_7_wetness_level": {
+   "entity_id": "number.x60_max_ultra_complete_room_7_wetness_level",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "wetness_level",
+   "entity_category": null
+  },
+  "number.x60_max_ultra_complete_room_9_wetness_level": {
+   "entity_id": "number.x60_max_ultra_complete_room_9_wetness_level",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "wetness_level",
+   "entity_category": null
+  },
+  "number.x60_max_ultra_complete_room_10_wetness_level": {
+   "entity_id": "number.x60_max_ultra_complete_room_10_wetness_level",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "wetness_level",
+   "entity_category": null
+  },
+  "number.x60_max_ultra_complete_room_12_wetness_level": {
+   "entity_id": "number.x60_max_ultra_complete_room_12_wetness_level",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "wetness_level",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_1_suction_level": {
+   "entity_id": "select.x60_max_ultra_complete_room_1_suction_level",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "suction_level",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_1_mop_pad_humidity": {
+   "entity_id": "select.x60_max_ultra_complete_room_1_mop_pad_humidity",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "mop_pad_humidity",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_1_cleaning_mode": {
+   "entity_id": "select.x60_max_ultra_complete_room_1_cleaning_mode",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleaning_mode",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_1_cleaning_times": {
+   "entity_id": "select.x60_max_ultra_complete_room_1_cleaning_times",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleaning_times",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_1_cleaning_route": {
+   "entity_id": "select.x60_max_ultra_complete_room_1_cleaning_route",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleaning_route",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_1_order": {
+   "entity_id": "select.x60_max_ultra_complete_room_1_order",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "order",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_1_floor_material": {
+   "entity_id": "select.x60_max_ultra_complete_room_1_floor_material",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "floor_material",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_room_1_floor_material_direction": {
+   "entity_id": "select.x60_max_ultra_complete_room_1_floor_material_direction",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "floor_material_direction",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_room_1_visibility": {
+   "entity_id": "select.x60_max_ultra_complete_room_1_visibility",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "visibility",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_room_1_name": {
+   "entity_id": "select.x60_max_ultra_complete_room_1_name",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "name",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_room_2_suction_level": {
+   "entity_id": "select.x60_max_ultra_complete_room_2_suction_level",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "suction_level",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_2_mop_pad_humidity": {
+   "entity_id": "select.x60_max_ultra_complete_room_2_mop_pad_humidity",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "mop_pad_humidity",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_2_cleaning_mode": {
+   "entity_id": "select.x60_max_ultra_complete_room_2_cleaning_mode",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleaning_mode",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_2_cleaning_times": {
+   "entity_id": "select.x60_max_ultra_complete_room_2_cleaning_times",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleaning_times",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_2_cleaning_route": {
+   "entity_id": "select.x60_max_ultra_complete_room_2_cleaning_route",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleaning_route",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_2_order": {
+   "entity_id": "select.x60_max_ultra_complete_room_2_order",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "order",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_2_floor_material": {
+   "entity_id": "select.x60_max_ultra_complete_room_2_floor_material",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "floor_material",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_room_2_floor_material_direction": {
+   "entity_id": "select.x60_max_ultra_complete_room_2_floor_material_direction",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "floor_material_direction",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_room_2_visibility": {
+   "entity_id": "select.x60_max_ultra_complete_room_2_visibility",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "visibility",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_room_2_name": {
+   "entity_id": "select.x60_max_ultra_complete_room_2_name",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "name",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_room_3_suction_level": {
+   "entity_id": "select.x60_max_ultra_complete_room_3_suction_level",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "suction_level",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_3_mop_pad_humidity": {
+   "entity_id": "select.x60_max_ultra_complete_room_3_mop_pad_humidity",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "mop_pad_humidity",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_3_cleaning_mode": {
+   "entity_id": "select.x60_max_ultra_complete_room_3_cleaning_mode",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleaning_mode",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_3_cleaning_times": {
+   "entity_id": "select.x60_max_ultra_complete_room_3_cleaning_times",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleaning_times",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_3_cleaning_route": {
+   "entity_id": "select.x60_max_ultra_complete_room_3_cleaning_route",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleaning_route",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_3_order": {
+   "entity_id": "select.x60_max_ultra_complete_room_3_order",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "order",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_3_floor_material": {
+   "entity_id": "select.x60_max_ultra_complete_room_3_floor_material",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "floor_material",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_room_3_floor_material_direction": {
+   "entity_id": "select.x60_max_ultra_complete_room_3_floor_material_direction",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "floor_material_direction",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_room_3_visibility": {
+   "entity_id": "select.x60_max_ultra_complete_room_3_visibility",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "visibility",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_room_3_name": {
+   "entity_id": "select.x60_max_ultra_complete_room_3_name",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "name",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_room_4_suction_level": {
+   "entity_id": "select.x60_max_ultra_complete_room_4_suction_level",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "suction_level",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_4_mop_pad_humidity": {
+   "entity_id": "select.x60_max_ultra_complete_room_4_mop_pad_humidity",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "mop_pad_humidity",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_4_cleaning_mode": {
+   "entity_id": "select.x60_max_ultra_complete_room_4_cleaning_mode",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleaning_mode",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_4_cleaning_times": {
+   "entity_id": "select.x60_max_ultra_complete_room_4_cleaning_times",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleaning_times",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_4_cleaning_route": {
+   "entity_id": "select.x60_max_ultra_complete_room_4_cleaning_route",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleaning_route",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_4_order": {
+   "entity_id": "select.x60_max_ultra_complete_room_4_order",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "order",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_4_floor_material": {
+   "entity_id": "select.x60_max_ultra_complete_room_4_floor_material",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "floor_material",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_room_4_floor_material_direction": {
+   "entity_id": "select.x60_max_ultra_complete_room_4_floor_material_direction",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "floor_material_direction",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_room_4_visibility": {
+   "entity_id": "select.x60_max_ultra_complete_room_4_visibility",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "visibility",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_room_4_name": {
+   "entity_id": "select.x60_max_ultra_complete_room_4_name",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "name",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_room_7_suction_level": {
+   "entity_id": "select.x60_max_ultra_complete_room_7_suction_level",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "suction_level",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_7_mop_pad_humidity": {
+   "entity_id": "select.x60_max_ultra_complete_room_7_mop_pad_humidity",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "mop_pad_humidity",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_7_cleaning_mode": {
+   "entity_id": "select.x60_max_ultra_complete_room_7_cleaning_mode",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleaning_mode",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_7_cleaning_times": {
+   "entity_id": "select.x60_max_ultra_complete_room_7_cleaning_times",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleaning_times",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_7_cleaning_route": {
+   "entity_id": "select.x60_max_ultra_complete_room_7_cleaning_route",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleaning_route",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_7_order": {
+   "entity_id": "select.x60_max_ultra_complete_room_7_order",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "order",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_7_floor_material": {
+   "entity_id": "select.x60_max_ultra_complete_room_7_floor_material",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "floor_material",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_room_7_floor_material_direction": {
+   "entity_id": "select.x60_max_ultra_complete_room_7_floor_material_direction",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "floor_material_direction",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_room_7_visibility": {
+   "entity_id": "select.x60_max_ultra_complete_room_7_visibility",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "visibility",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_room_7_name": {
+   "entity_id": "select.x60_max_ultra_complete_room_7_name",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "name",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_room_9_suction_level": {
+   "entity_id": "select.x60_max_ultra_complete_room_9_suction_level",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "suction_level",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_9_mop_pad_humidity": {
+   "entity_id": "select.x60_max_ultra_complete_room_9_mop_pad_humidity",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "mop_pad_humidity",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_9_cleaning_mode": {
+   "entity_id": "select.x60_max_ultra_complete_room_9_cleaning_mode",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleaning_mode",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_9_cleaning_times": {
+   "entity_id": "select.x60_max_ultra_complete_room_9_cleaning_times",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleaning_times",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_9_cleaning_route": {
+   "entity_id": "select.x60_max_ultra_complete_room_9_cleaning_route",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleaning_route",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_9_order": {
+   "entity_id": "select.x60_max_ultra_complete_room_9_order",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "order",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_9_floor_material": {
+   "entity_id": "select.x60_max_ultra_complete_room_9_floor_material",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "floor_material",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_room_9_floor_material_direction": {
+   "entity_id": "select.x60_max_ultra_complete_room_9_floor_material_direction",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "floor_material_direction",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_room_9_visibility": {
+   "entity_id": "select.x60_max_ultra_complete_room_9_visibility",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "visibility",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_room_9_name": {
+   "entity_id": "select.x60_max_ultra_complete_room_9_name",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "name",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_room_10_suction_level": {
+   "entity_id": "select.x60_max_ultra_complete_room_10_suction_level",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "suction_level",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_10_mop_pad_humidity": {
+   "entity_id": "select.x60_max_ultra_complete_room_10_mop_pad_humidity",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "mop_pad_humidity",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_10_cleaning_mode": {
+   "entity_id": "select.x60_max_ultra_complete_room_10_cleaning_mode",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleaning_mode",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_10_cleaning_times": {
+   "entity_id": "select.x60_max_ultra_complete_room_10_cleaning_times",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleaning_times",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_10_cleaning_route": {
+   "entity_id": "select.x60_max_ultra_complete_room_10_cleaning_route",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleaning_route",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_10_order": {
+   "entity_id": "select.x60_max_ultra_complete_room_10_order",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "order",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_10_floor_material": {
+   "entity_id": "select.x60_max_ultra_complete_room_10_floor_material",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "floor_material",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_room_10_floor_material_direction": {
+   "entity_id": "select.x60_max_ultra_complete_room_10_floor_material_direction",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "floor_material_direction",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_room_10_visibility": {
+   "entity_id": "select.x60_max_ultra_complete_room_10_visibility",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "visibility",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_room_10_name": {
+   "entity_id": "select.x60_max_ultra_complete_room_10_name",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "name",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_room_12_suction_level": {
+   "entity_id": "select.x60_max_ultra_complete_room_12_suction_level",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "suction_level",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_12_mop_pad_humidity": {
+   "entity_id": "select.x60_max_ultra_complete_room_12_mop_pad_humidity",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "mop_pad_humidity",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_12_cleaning_mode": {
+   "entity_id": "select.x60_max_ultra_complete_room_12_cleaning_mode",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleaning_mode",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_12_cleaning_times": {
+   "entity_id": "select.x60_max_ultra_complete_room_12_cleaning_times",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleaning_times",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_12_cleaning_route": {
+   "entity_id": "select.x60_max_ultra_complete_room_12_cleaning_route",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "cleaning_route",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_12_order": {
+   "entity_id": "select.x60_max_ultra_complete_room_12_order",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "order",
+   "entity_category": null
+  },
+  "select.x60_max_ultra_complete_room_12_floor_material": {
+   "entity_id": "select.x60_max_ultra_complete_room_12_floor_material",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "floor_material",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_room_12_floor_material_direction": {
+   "entity_id": "select.x60_max_ultra_complete_room_12_floor_material_direction",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "floor_material_direction",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_room_12_visibility": {
+   "entity_id": "select.x60_max_ultra_complete_room_12_visibility",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "visibility",
+   "entity_category": "config"
+  },
+  "select.x60_max_ultra_complete_room_12_name": {
+   "entity_id": "select.x60_max_ultra_complete_room_12_name",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "name",
+   "entity_category": "config"
+  },
+  "camera.x60_max_ultra_complete_map_1": {
+   "entity_id": "camera.x60_max_ultra_complete_map_1",
+   "platform": "dreame_vacuum",
+   "device_id": "device-x60",
+   "translation_key": "saved_map",
+   "entity_category": "config"
+  }
+ },
+ "map_svg": {
+  "width": 820,
+  "height": 680,
+  "rooms": {
+   "10": [
+    "Living room",
+    {
+     "x": 324,
+     "y": 26
+    },
+    {
+     "x": 772,
+     "y": 362
+    }
+   ],
+   "3": [
+    "Kitchen",
+    {
+     "x": 12,
+     "y": 26
+    },
+    {
+     "x": 324,
+     "y": 198
+    }
+   ],
+   "12": [
+    "Dining room",
+    {
+     "x": 12,
+     "y": 198
+    },
+    {
+     "x": 324,
+     "y": 362
+    }
+   ],
+   "7": [
+    "Bedroom",
+    {
+     "x": 324,
+     "y": 362
+    },
+    {
+     "x": 660,
+     "y": 654
+    }
+   ],
+   "4": [
+    "Laundry",
+    {
+     "x": 660,
+     "y": 470
+    },
+    {
+     "x": 796,
+     "y": 654
+    }
+   ],
+   "1": [
+    "Storage",
+    {
+     "x": 660,
+     "y": 362
+    },
+    {
+     "x": 796,
+     "y": 470
+    }
+   ],
+   "9": [
+    "Office",
+    {
+     "x": 12,
+     "y": 362
+    },
+    {
+     "x": 204,
+     "y": 654
+    }
+   ],
+   "2": [
+    "Bathroom",
+    {
+     "x": 204,
+     "y": 486
+    },
+    {
+     "x": 324,
+     "y": 654
+    }
+   ]
+  }
+ }
+}

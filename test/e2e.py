@@ -277,6 +277,53 @@ with sync_playwright() as pw:
         check(not errors, f"no console errors (desktop {theme}) {errors}")
         ctx.close()
 
+    # ---- every icon the card draws is vendored in test/mdi-icons.js (screenshots show real glyphs)
+    ctx, page, errors = open_page(browser, 412, 915, "variant=manual")
+    for tab in ["clean", "rooms", "station", "care", "settings", "history"]:
+        click_card(page, f'button[data-tab="{tab}"]')
+        page.wait_for_timeout(100)
+        missing = page.evaluate("""() => [...document.querySelector('open-dreame-vacuum-card').shadowRoot
+            .querySelectorAll('ha-icon[data-missing]')].map(i => i.getAttribute('icon'))""")
+        check(not missing, f"tab {tab}: every icon is in test/mdi-icons.js {missing}")
+    ctx.close()
+
+    # ---- narrow columns (sections view on desktop, ~330 px): the Start pill stays one line,
+    # all six tabs fit without clipping, and the Clean tab's pills don't overflow
+    MEASURE = """() => { const r = document.querySelector('open-dreame-vacuum-card').shadowRoot;
+      const p = r.querySelector('#controls .actions button.primary');
+      const lbl = [...p.querySelectorAll('span')].find(s => getComputedStyle(s).display !== 'none');
+      const lh = parseFloat(getComputedStyle(lbl).lineHeight);
+      const nav = r.getElementById('tabs'), nr = nav.getBoundingClientRect();
+      const tabs = [...nav.querySelectorAll('button.tab')].map(b => { const br = b.getBoundingClientRect();
+        return { t: b.textContent.trim(), fits: b.scrollWidth <= b.clientWidth && br.left >= nr.left - 0.5 && br.right <= nr.right + 0.5 && br.width > 0 }; });
+      const pills = [...r.querySelectorAll('#controls .mode, #controls .mbtn, #controls .round, #controls .primary')]
+        .filter(b => b.offsetParent).map(b => ({ t: b.textContent.trim() || b.getAttribute('aria-label'),
+          ok: b.scrollWidth <= b.clientWidth && b.getBoundingClientRect().height <= 52 }));
+      return { card: Math.round(r.host.getBoundingClientRect().width), h: p.getBoundingClientRect().height, label: lbl.textContent,
+        lines: Math.round(lbl.getBoundingClientRect().height / lh), lclip: lbl.scrollWidth > lbl.clientWidth,
+        nav: [nav.scrollWidth, nav.clientWidth], tabs, badPills: pills.filter(x => !x.ok).map(x => x.t) }; }"""
+    for w in [320, 360, 412, 600]:
+        for theme in ["light", "dark"]:
+            ctx, page, errors = open_page(browser, 1280, 900, f"theme={theme}&w={w}")
+            for selected in [0, 2]:
+                if selected:
+                    tap_map(page, -4650, 1475)
+                    tap_map(page, -3450, -4250)
+                m = page.evaluate(MEASURE)
+                tag = f"{w}px {theme}{' 2 rooms' if selected else ''}"
+                check(m["card"] == w, f"{tag}: card is {w} px wide ({m['card']})")
+                check(m["h"] <= 52, f"{tag}: Start button height {m['h']} <= 52")
+                check(m["lines"] == 1 and not m["lclip"], f"{tag}: Start label '{m['label']}' is one unclipped line")
+                want = (("Start" if w <= 380 else "Start cleaning") if not selected
+                        else "Start · 2" if w <= 380 else "Start · 2 rooms" if w <= 440 else "Start cleaning · 2 rooms")
+                check(m["label"] == want, f"{tag}: Start label is '{want}' ({m['label']!r})")
+                check(len(m["tabs"]) == 6 and all(t["fits"] for t in m["tabs"]) and m["nav"][0] <= m["nav"][1],
+                      f"{tag}: all 6 tabs visible and unclipped {m['nav']} {[t['t'] for t in m['tabs'] if not t['fits']]}")
+                check(not m["badPills"], f"{tag}: Clean tab pills fit {m['badPills']}")
+            page.locator("open-dreame-vacuum-card").screenshot(path=os.path.join(OUT, f"narrow-{w}-{theme}.png"))
+            check(not errors, f"no console errors ({w}px {theme}) {errors}")
+            ctx.close()
+
     browser.close()
 
 print(f"\n{len(failures)} failure(s)")

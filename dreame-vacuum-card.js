@@ -11,7 +11,7 @@
  * (calibration-points affine mapping, room/zone/point modes) — see README.
  */
 
-const VERSION = '1.1.1';
+const VERSION = '1.1.2';
 const TAG = 'open-dreame-vacuum-card';
 
 /* ---------------------------------------------------------------- helpers */
@@ -938,26 +938,32 @@ class OpenDreameVacuumCard extends HTMLElement {
     const returning = vac.state === 'returning' || a.returning === true;
     const busy = running || paused || returning;
 
+    // [action, label, icon, short label (card <= 380 px), medium label (card <= 440 px)]: see .pl/.pm/.ps in STYLE
     let primary;
     if (running) primary = ['pause', 'Pause', 'mdi:pause'];
     else if (paused) primary = ['resume', 'Resume', 'mdi:play'];
     else {
       const n = this._rooms.length;
+      const z = this._zones.length;
       primary = {
-        rooms: ['start', n ? `Start cleaning · ${n} room${n > 1 ? 's' : ''}` : 'Start cleaning', 'mdi:play'],
-        zone: ['start', this._zones.length ? `Clean ${this._zones.length} zone${this._zones.length > 1 ? 's' : ''}` : 'Draw a zone', 'mdi:play'],
-        spot: ['start', this._point ? 'Clean spot' : 'Pick a spot', 'mdi:target'],
-        goto: ['start', this._point ? 'Go there' : 'Pick a point', 'mdi:map-marker-right'],
+        rooms: ['start', n ? `Start cleaning · ${n} room${n > 1 ? 's' : ''}` : 'Start cleaning', 'mdi:play', n ? `Start · ${n}` : 'Start', n ? `Start · ${n} room${n > 1 ? 's' : ''}` : ''],
+        zone: ['start', z ? `Clean ${z} zone${z > 1 ? 's' : ''}` : 'Draw a zone', 'mdi:play', z ? `Clean · ${z}` : 'Draw zone'],
+        spot: ['start', this._point ? 'Clean spot' : 'Pick a spot', 'mdi:target', this._point ? 'Clean' : 'Pick spot'],
+        goto: ['start', this._point ? 'Go there' : 'Pick a point', 'mdi:map-marker-right', this._point ? 'Go' : 'Pick point'],
       }[this._mode];
     }
+    const [, long, , short, medium] = primary;
+    const plabel = short && short !== long
+      ? `<span class="pl">${esc(long)}</span>${medium ? `<span class="pm">${esc(medium)}</span>` : ''}<span class="ps">${esc(short)}</span>`
+      : `<span>${esc(long)}</span>`;
     const needs = !running && !paused && ((this._mode === 'zone' && !this._zones.length) || (['spot', 'goto'].includes(this._mode) && !this._point));
     const recl = this._k('button.start_recleaning');
     const showRepeats = !running && !paused && ['zone', 'spot'].includes(this._mode);
 
     const actions = `
       <div class="actions">
-        <button class="primary" data-act="${primary[0]}" ${needs ? 'disabled' : ''} aria-label="${esc(primary[1])}">
-          <ha-icon icon="${primary[2]}"></ha-icon><span>${esc(primary[1])}</span></button>
+        <button class="primary${short && medium ? ' has-m' : ''}" data-act="${primary[0]}" ${needs ? 'disabled' : ''} aria-label="${esc(primary[1])}">
+          <ha-icon icon="${primary[2]}"></ha-icon>${plabel}</button>
         <button class="round" data-act="stop" ${busy ? '' : 'disabled'} aria-label="Stop" title="Stop"><ha-icon icon="mdi:stop"></ha-icon></button>
         <button class="round" data-act="dock" ${vac.state === 'docked' ? 'disabled' : ''} aria-label="Return to dock" title="Dock"><ha-icon icon="mdi:home-import-outline"></ha-icon></button>
         <button class="round" data-act="locate" aria-label="Locate" title="Locate"><ha-icon icon="mdi:map-marker-question-outline"></ha-icon></button>
@@ -1685,7 +1691,14 @@ ha-icon { --mdc-icon-size:20px; display:inline-flex; flex:none; width:var(--mdc-
 .tabs { display:flex; gap:4px; overflow-x:auto; padding:4px 12px 8px; scrollbar-width:none; border-bottom:1px solid var(--odv-div); }
 .tabs::-webkit-scrollbar { display:none; }
 .tab { flex:1 0 auto; min-width:56px; display:flex; flex-direction:column; align-items:center; gap:2px; background:none; border:none; border-radius:10px; padding:6px 8px; font-size:12px; color:var(--odv-muted); }
+.tab span { white-space:nowrap; line-height:1.2; }
 .tab.on { color:var(--odv-accent); background:color-mix(in srgb, var(--odv-accent) 12%, transparent); font-weight:500; }
+/* narrow column (sections view, phones): all six tabs share the width instead of scrolling */
+@container (max-width: 440px) {
+  .tabs { gap:2px; padding:4px 6px 8px; }
+  .tab { flex:1 1 0; min-width:0; padding:6px 2px; font-size:11px; }
+}
+@container (max-width: 340px) { .tab { font-size:10px; } .tab ha-icon { --mdc-icon-size:18px; } }
 
 section { padding:12px 16px 4px; }
 @container (max-width: 480px) { .mode ha-icon { display:none; } .mode { padding:8px 4px; } }
@@ -1729,7 +1742,18 @@ svg .pin { fill:var(--odv-accent); stroke:#fff; }
 .ord { width:18px; height:18px; border-radius:50%; background:var(--odv-accent); color:var(--text-primary-color,#fff); font-size:11px; font-weight:700; display:grid; place-items:center; }
 
 .actions { display:flex; gap:8px; margin:14px 0 6px; align-items:center; }
-.primary { flex:1; display:flex; align-items:center; justify-content:center; gap:6px; min-height:48px; border:none; border-radius:999px; background:var(--odv-accent); color:var(--text-primary-color,#fff); font-weight:500; font-size:15px; padding:0 16px; }
+.primary { flex:1; min-width:0; display:flex; align-items:center; justify-content:center; gap:6px; min-height:48px; border:none; border-radius:999px; background:var(--odv-accent); color:var(--text-primary-color,#fff); font-weight:500; font-size:15px; line-height:1.2; white-space:nowrap; padding:0 16px; }
+.primary > span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.primary > .pm, .primary > .ps { display:none; }
+@container (max-width: 440px) {
+  .actions .primary.has-m > .pl { display:none; }
+  .actions .primary.has-m > .pm { display:inline; }
+}
+@container (max-width: 380px) {
+  .actions .primary { padding:0 12px; }
+  .actions .primary > .pl, .actions .primary.has-m > .pm { display:none; }
+  .actions .primary > .ps { display:inline; }
+}
 .round { width:48px; height:48px; border-radius:50%; border:none; background:var(--odv-soft); display:grid; place-items:center; flex:none; }
 .wide { width:100%; display:flex; align-items:center; justify-content:center; gap:6px; margin:6px 0; min-height:40px; border-radius:999px; border:1px solid var(--odv-div); background:none; }
 .row-end { display:flex; justify-content:flex-end; }

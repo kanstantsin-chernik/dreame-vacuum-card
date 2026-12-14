@@ -12,7 +12,7 @@ consumables, every setting and the cleaning history in one card.
 </p>
 
 All screenshots come from the mock test harness with a synthetic placeholder floor plan and made-up
-data. The harness draws icons as dots; in Home Assistant they are the normal MDI icons.
+data. Icons are the same Material Design Icons Home Assistant draws.
 
 - Lovelace type: `custom:open-dreame-vacuum-card`
 - One ES module (`dreame-vacuum-card.js`), vanilla custom element, no build step, no external imports.
@@ -45,7 +45,7 @@ data. The harness draws icons as dots; in Home Assistant they are the normal MDI
    type **JavaScript module**. (YAML alternative: `frontend: extra_module_url: [/local/dreame-vacuum-card.js]`
    in `configuration.yaml`, then restart.)
 4. Reload the browser. After updating the file later, add or bump a `?v=` suffix on the resource URL
-   (e.g. `/local/dreame-vacuum-card.js?v=1.1.1`) so phones don't keep a cached copy.
+   (e.g. `/local/dreame-vacuum-card.js?v=1.1.2`) so phones don't keep a cached copy.
 
 ### Add the card
 
@@ -147,6 +147,12 @@ vacuum device's entities by the integration's `translation_key`, and `entities:`
 
 - Theme-aware (HA CSS variables, light and dark), touch-first (44 px rows, 48 px main buttons), and a
   two-column layout once the card is at least 860 px wide.
+- Narrow columns (a sections-view column, about 320–380 px): the six tabs share the width with smaller
+  labels instead of scrolling, and the main button shortens (*Start cleaning · 2 rooms* → *Start · 2 rooms*
+  below about 440 px, *Start · 2* or *Start* below about 380 px) so it stays a single-line pill next to
+  Stop, Dock and Locate.
+
+  <img src="docs/screenshots/narrow-dark-clean.png" width="240" alt="Narrow column, dark"> <img src="docs/screenshots/narrow-light-rooms-selected.png" width="240" alt="Narrow column, rooms preselected, light">
 - Efficient updates: each section re-renders only when an entity it reads changes; open dropdowns and
   inputs are never rebuilt under your finger. Toasts and haptic feedback on every action.
 - Unavailable sensors, switches and selects are hidden; temporarily unavailable station buttons are shown
@@ -176,11 +182,15 @@ python3 -m venv .venv && .venv/bin/pip install playwright pillow   # uses the in
 - `test/index.html` is a harness with a mock `hass` built from `test/fixture.json`, a **synthetic** fixture
   (entity ids and option lists follow the integration; all values, rooms, coordinates and history are
   made up) and the placeholder map `test/map-placeholder.svg`. Query options: `?theme=dark`,
-  `?variant=manual,cleaning,error`, `?tab=care`.
+  `?variant=manual,cleaning,error`, `?tab=care`, `?w=320` (card width in px). `<ha-icon>` draws real
+  MDI glyphs from `test/mdi-icons.js`.
 - `test/e2e.py` checks every tab renders without console errors (phone and desktop, light and dark) and
   the exact `callService` payloads: map room taps and the where sheet (order, passes, whole home), zone
   drag, spot, go to, the Genius/Manual and cleaning-mode sequences, selects, switches, a consumable reset
   after confirmation, Pause → Resume after a state push, and that the map `<img>` survives updates.
+  At card widths 320, 360 and 600 px (light and dark) it checks that the Start pill is at most 52 px
+  tall with a one-line label, that all six tabs are visible and unclipped, and that the Clean tab's
+  pills don't overflow; and that every icon the card draws is vendored in `test/mdi-icons.js`.
 - `deploy.sh` copies the card to a Home Assistant instance over SSH, sets `?v=<VERSION>` on its
   `frontend: extra_module_url` entry, and restarts Core only when that URL changed. Its settings (SSH
   target, optional jump hop and key, config dir, HA URL) live in a git-ignored `deploy.json`; copy
@@ -190,13 +200,13 @@ python3 -m venv .venv && .venv/bin/pip install playwright pillow   # uses the in
 
 ## Credits and third-party notices
 
-No third-party code, icons, images or translations are included in this repository.
+No third-party code, images or translations are included in the card. The only third-party material in this repository is the MDI icon path data in `test/mdi-icons.js` (test harness only, see below).
 
 | Project | License | What this card takes from it |
 |---|---|---|
 | [Tasshack/dreame-vacuum](https://github.com/Tasshack/dreame-vacuum) | MIT | Interoperability only: the card talks to the integration's public interface — entity ids/suffixes and `translation_key`s, state and option values (e.g. `deep_cleaning`, `mop_after_vacuum`), service names and fields (`vacuum_clean_segment`, `vacuum_clean_zone`…), and camera attributes (`calibration_points`, `rooms`, `cleaning_history_picture`). The integration's bundled *Dreame Vacuum Card* is closed-source; nothing from it is used (it was only checked for its element name, to avoid a clash). |
 | [PiotrMachowski/lovelace-xiaomi-vacuum-map-card](https://github.com/PiotrMachowski/lovelace-xiaomi-vacuum-map-card) | MIT | Ideas only, from its documentation: mapping map pixels to robot coordinates with calibration points, and the room / zone / point / go-to modes. No code was copied. |
-| [Material Design Icons](https://pictogrammers.com/library/mdi/) | Apache-2.0 | Icons are referenced by name (`mdi:…`) and drawn by Home Assistant's own `<ha-icon>`; no icon artwork is bundled. |
+| [Material Design Icons](https://pictogrammers.com/library/mdi/) | Apache-2.0 | The card references icons by name (`mdi:…`) and Home Assistant's own `<ha-icon>` draws them; the card bundles no icon artwork. The test harness vendors the path data of the icons it needs from `@mdi/js` 7.4.47 in `test/mdi-icons.js` so screenshots show real glyphs. |
 | [Home Assistant](https://www.home-assistant.io/) | Apache-2.0 | Runs inside the HA frontend and uses its public card API and theme variables. |
 | Dreamehome app | — | Inspiration for the tab structure and controls; no assets used. |
 

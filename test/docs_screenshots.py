@@ -55,16 +55,20 @@ def tap_map(page, vx, vy):
     page.wait_for_timeout(100)
 
 
-def shot(page, name, full=True):
-    path = os.path.join(OUT, name)
-    page.screenshot(path=path, full_page=full)
+def quantize(path):
     try:
         from PIL import Image
         im = Image.open(path).convert("RGB")
         im.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(path, optimize=True)
     except ImportError:
         pass
-    print(f"{name}: {os.path.getsize(path) // 1024} KB")
+    print(f"{os.path.basename(path)}: {os.path.getsize(path) // 1024} KB")
+
+
+def shot(page, name, full=True):
+    path = os.path.join(OUT, name)
+    page.screenshot(path=path, full_page=full)
+    quantize(path)
 
 
 with sync_playwright() as pw:
@@ -87,6 +91,18 @@ with sync_playwright() as pw:
     ctx, page = open_page(browser, 412, 915, "variant=manual")
     shot(page, "phone-light-manual.png", full=False)
     ctx.close()
+
+    # a narrow dashboard column (sections view on desktop): short Start label, compact tabs
+    for theme in ["light", "dark"]:
+        ctx, page = open_page(browser, 1280, 900, f"theme={theme}&w=330")
+        if theme == "light":
+            tap_map(page, -4650, 1475)
+            tap_map(page, -3450, -4250)
+        name = "narrow-light-rooms-selected.png" if theme == "light" else "narrow-dark-clean.png"
+        path = os.path.join(OUT, name)
+        page.locator("open-dreame-vacuum-card").screenshot(path=path)
+        quantize(path)
+        ctx.close()
 
     for theme in ["light", "dark"]:
         ctx, page = open_page(browser, 1280, 800, f"theme={theme}")

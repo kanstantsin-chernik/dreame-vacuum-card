@@ -76,6 +76,17 @@ def shot(page, name, full=True):
     page.screenshot(path=os.path.join(OUT, name), full_page=full)
 
 
+HINTS = ["Tap rooms to preselect", "Start cleaning lets you choose", "Drag on the map to draw a zone",
+         "Tap the map to choose"]
+
+
+def check_no_hint(page, label):
+    txt = page.evaluate("""() => { const r = document.querySelector('open-dreame-vacuum-card').shadowRoot;
+      return { hint: !!r.querySelector('#hint, .hint'), text: r.getElementById('tab').innerText }; }""")
+    left = [h for h in HINTS if h in txt["text"]]
+    check(not txt["hint"] and not left, f"no map instruction hint ({label}) {left}")
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel="chrome", headless=True)
 
@@ -113,6 +124,9 @@ with sync_playwright() as pw:
     tap_map(page, -4650, 1475)   # Kitchen (3)
     tap_map(page, -3450, -4250)  # Bathroom (2)
     check(sel() == [3, 2], f"map taps preselect rooms in order {sel()}")
+    check_no_hint(page, "rooms mode, 2 selected")
+    start = page.locator("open-dreame-vacuum-card >> button.primary").first.inner_text()
+    check("2 rooms" in start, f"selected-room counter still shown on Start {start!r}")
     tap_map(page, -4650, 1475)
     check(sel() == [2], "second tap deselects room")
     tap_map(page, -4650, 1475)
@@ -168,6 +182,8 @@ with sync_playwright() as pw:
         ("number", "set_value", {"entity_id": f"number.{P}_wetness_level", "value": 20}),
     ])
     check(on() == ["manual", "vm"], f"rows after Manual {on()}")
+    info = page.locator("open-dreame-vacuum-card >> .cinfo").first.inner_text()
+    check("Strong suction" in info and "water 20" in info, f"manual status line still shown {info!r}")
     shot(page, "phone-light-manual.png")
     step('[data-act="cchoice"][data-choice="mav"]', "Manual + Mop after Vacuum",
          [("select", "select_option", {"entity_id": E("cleaning_mode"), "option": "mopping_after_sweeping"})])
@@ -189,6 +205,7 @@ with sync_playwright() as pw:
     tol = 2 * 12.5 * 2  # two CSS px of rounding at this scale
     # ---- zone drag -> vacuum_clean_zone
     click_card(page, 'button[data-mode="zone"]')
+    check_no_hint(page, "zone mode")
     page.wait_for_timeout(150)
     x0, y0 = map_point(page, -2000, 2000)
     x1, y1 = map_point(page, 0, 0)
@@ -208,6 +225,7 @@ with sync_playwright() as pw:
 
     # ---- goto tap
     click_card(page, 'button[data-mode="goto"]')
+    check_no_hint(page, "goto mode")
     tap_map(page, 1000, 1000)
     click_card(page, "button.primary")
     page.wait_for_timeout(100)
@@ -216,6 +234,7 @@ with sync_playwright() as pw:
           f"goto payload {c}")
     # ---- spot
     click_card(page, 'button[data-mode="spot"]')
+    check_no_hint(page, "spot mode")
     tap_map(page, -1000, -3000)
     click_card(page, "button.primary")
     page.wait_for_timeout(100)

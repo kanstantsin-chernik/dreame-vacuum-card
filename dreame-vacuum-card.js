@@ -11,7 +11,7 @@
  * (calibration-points affine mapping, room/zone/point modes) — see README.
  */
 
-const VERSION = '1.1.2';
+const VERSION = '1.1.3';
 const TAG = 'open-dreame-vacuum-card';
 
 /* ---------------------------------------------------------------- helpers */
@@ -572,7 +572,6 @@ class OpenDreameVacuumCard extends HTMLElement {
           </div>
           <div class="noimg" id="noimg" hidden>Map unavailable</div>
         </div>
-        <div class="hint" id="hint"></div>
         <div id="roomchips"></div>`;
       const img = el.querySelector('#img');
       img.addEventListener('load', () => {
@@ -629,12 +628,6 @@ class OpenDreameVacuumCard extends HTMLElement {
       )
       .join('');
     el.querySelector('#mapbox').className = `mapbox mode-${this._mode}`;
-    el.querySelector('#hint').textContent = {
-      rooms: this._roomBoxes ? 'Tap rooms to preselect them (order = cleaning order), then Start cleaning to choose where.' : 'Start cleaning lets you choose the whole home or rooms.',
-      zone: 'Drag on the map to draw a zone (up to 5). Tap × to remove one.',
-      spot: 'Tap the map to choose a spot to clean (about 1.5 m²).',
-      goto: 'Tap the map to choose where the robot should go.',
-    }[this._mode];
     el.querySelector('#roomchips').innerHTML = '';
     this._drawOverlay();
   }
@@ -1733,7 +1726,6 @@ svg .zone.draft { stroke-dasharray:none; }
 svg .zdel circle { fill:var(--odv-bad); stroke:#fff; stroke-width:1.5; cursor:pointer; }
 svg .zdel text { fill:#fff; text-anchor:middle; dominant-baseline:central; font-family:sans-serif; font-weight:700; pointer-events:none; }
 svg .pin { fill:var(--odv-accent); stroke:#fff; }
-.hint { font-size:12px; color:var(--odv-muted); margin:6px 2px 0; min-height:4px; }
 
 .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
 .chip { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--odv-div); background:none; border-radius:999px; padding:6px 12px; font-size:13px; min-height:36px; }

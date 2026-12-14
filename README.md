@@ -45,7 +45,7 @@ data. Icons are the same Material Design Icons Home Assistant draws.
    type **JavaScript module**. (YAML alternative: `frontend: extra_module_url: [/local/dreame-vacuum-card.js]`
    in `configuration.yaml`, then restart.)
 4. Reload the browser. After updating the file later, add or bump a `?v=` suffix on the resource URL
-   (e.g. `/local/dreame-vacuum-card.js?v=1.1.2`) so phones don't keep a cached copy.
+   (e.g. `/local/dreame-vacuum-card.js?v=1.1.3`) so phones don't keep a cached copy.
 
 ### Add the card
 

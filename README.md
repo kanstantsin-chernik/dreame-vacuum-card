@@ -45,7 +45,7 @@ data. Icons are the same Material Design Icons Home Assistant draws.
    type **JavaScript module**. (YAML alternative: `frontend: extra_module_url: [/local/dreame-vacuum-card.js]`
    in `configuration.yaml`, then restart.)
 4. Reload the browser. After updating the file later, add or bump a `?v=` suffix on the resource URL
-   (e.g. `/local/dreame-vacuum-card.js?v=1.1.3`) so phones don't keep a cached copy.
+   (e.g. `/local/dreame-vacuum-card.js?v=1.1.4`) so phones don't keep a cached copy.
 
 ### Add the card
 
@@ -99,8 +99,9 @@ vacuum device's entities by the integration's `translation_key`, and `entities:`
 
 <img src="docs/screenshots/phone-light-clean.png" width="240" alt="Clean tab"> <img src="docs/screenshots/phone-light-manual.png" width="240" alt="Manual mode"> <img src="docs/screenshots/phone-light-where.png" width="240" alt="Where to clean">
 
-- **Header**: name, detailed state (*Washing*, *Sweeping and mopping*…), status, current room, battery,
-  and during a run the cleaned area, time and progress. Error banner and warnings (low water,
+- **Header**: name, detailed state (*Washing*, *Sweeping and mopping*…), status, current room, and on the
+  right the battery with the cleaned area, time and progress chips under it (stacked in narrow columns,
+  side by side when there is room), so the header stays one compact row. Error banner and warnings (low water,
   maintenance due) with a *Clear* button.
 - **Live map** from the map camera. The image is preloaded and swapped only when it changes.
 - **Start / Pause / Resume, Stop, Dock, Locate**. Your robot's own shortcuts appear when there are any.

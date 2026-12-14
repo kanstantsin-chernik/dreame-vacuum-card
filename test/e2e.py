@@ -87,6 +87,55 @@ def check_no_hint(page, label):
     check(not txt["hint"] and not left, f"no map instruction hint ({label}) {left}")
 
 
+# ---- compact header (v1.1.4): area/time chips live in the right column under the battery
+V113_HDR = {320: 115, 360: 115, 412: 115, 600: 115}  # v1.1.3 header heights with this fixture (chips in their own row)
+V113_CHIP_ROW = 34                                    # that row's height (10 px margin + 24 px chip)
+HDR = """() => { const r = document.querySelector('open-dreame-vacuum-card').shadowRoot;
+  const b = (e) => { const x = e.getBoundingClientRect(); return { l: x.left, t: x.top, r: x.right, b: x.bottom, w: x.width, h: x.height }; };
+  const q = (s) => r.querySelector(s), hdr = q('#header');
+  const chips = [...r.querySelectorAll('.stat')];
+  return { card: b(r.host), hdr: b(hdr), row: b(q('.hdr-row')), robot: b(q('.robot')), text: b(q('.hdr-text')),
+    name: b(q('.name')), state: b(q('.state')), sub: q('.sub') ? b(q('.sub')) : null, bat: b(q('.bat')), side: b(q('.hdr-side')),
+    stateLines: Math.round(q('.state').getBoundingClientRect().height / parseFloat(getComputedStyle(q('.state')).lineHeight)),
+    chips: chips.map(c => ({ ...b(c), txt: c.textContent.trim(), inSide: !!c.closest('.hdr-side'), clip: c.scrollWidth > c.clientWidth + 0.5 })),
+    stray: [...hdr.children].filter(e => !e.classList.contains('hdr-row')).map(e => e.className),
+    clip: [q('.bat'), q('.state')].filter(e => e.scrollWidth > e.clientWidth + 0.5).map(e => e.className) }; }"""
+
+
+def overlap(a, b):
+    return min(a["r"], b["r"]) - max(a["l"], b["l"]) > 0.5 and min(a["b"], b["b"]) - max(a["t"], b["t"]) > 0.5
+
+
+def check_header(page, tag, w, base=True):
+    m = page.evaluate(HDR)
+    ch = m["chips"]
+    check(m["hdr"]["w"] == w, f"{tag}: header is {w} px wide ({m['hdr']['w']})")
+    check(not m["stray"] and ch and all(c["inSide"] for c in ch), f"{tag}: no separate chip row, chips in the right column {m['stray']}")
+    check(all(c["l"] >= m["text"]["r"] for c in ch), f"{tag}: chips sit right of the status text block")
+    check(all(c["t"] >= m["row"]["t"] - 0.5 and c["b"] <= m["row"]["b"] + 0.5 for c in ch), f"{tag}: chips within the header row's height")
+    check(m["bat"]["b"] <= min(c["t"] for c in ch) + 0.5 and abs(m["bat"]["t"] - m["name"]["t"]) <= 4,
+          f"{tag}: battery on the name line, chips under it (bat top {m['bat']['t']:.0f}, name top {m['name']['t']:.0f})")
+    stacked = all(b["t"] >= a["b"] - 0.5 for a, b in zip(ch, ch[1:]))
+    side = all(abs(b["t"] - a["t"]) < 1 for a, b in zip(ch, ch[1:]))
+    check(stacked if w < 560 else side, f"{tag}: chips {'stack' if w < 560 else 'sit side by side'} ({[round(c['t']) for c in ch]})")
+    boxes = [("robot", m["robot"]), ("text", m["text"]), ("bat", m["bat"])] + [(c["txt"], c) for c in ch]
+    for k in ("name", "state", "sub"):
+        if m[k]:
+            boxes.append((k, m[k]))
+    inner = {"name", "state", "sub"}  # children of "text": compared with everything but "text"
+    clash = [(a[0], b[0]) for i, a in enumerate(boxes) for b in boxes[i + 1:]
+             if not ("text" in (a[0], b[0]) and {a[0], b[0]} & inner) and overlap(a[1], b[1])]
+    check(not clash, f"{tag}: nothing in the header overlaps {clash}")
+    inside = all(x["l"] >= m["hdr"]["l"] - 0.5 and x["r"] <= m["hdr"]["r"] + 0.5 and x["t"] >= m["hdr"]["t"] - 0.5 and x["b"] <= m["hdr"]["b"] + 0.5
+                 for _, x in boxes)
+    check(inside and not m["clip"] and not any(c["clip"] for c in ch), f"{tag}: nothing clipped {m['clip']} {[c['txt'] for c in ch if c['clip']]}")
+    check(m["stateLines"] <= 2 and m["state"]["w"] >= 0.45 * m["row"]["w"], f"{tag}: status text keeps the width ({m['state']['w']:.0f}/{m['row']['w']:.0f} px, {m['stateLines']} line(s))")
+    if base:
+        old = V113_HDR[w]
+        check(m["hdr"]["h"] <= old - V113_CHIP_ROW + 1, f"{tag}: header {m['hdr']['h']:.0f} px, v1.1.3 was {old} px (-{old - m['hdr']['h']:.0f})")
+    return m
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel="chrome", headless=True)
 
@@ -324,6 +373,7 @@ with sync_playwright() as pw:
     for w in [320, 360, 412, 600]:
         for theme in ["light", "dark"]:
             ctx, page, errors = open_page(browser, 1280, 900, f"theme={theme}&w={w}")
+            check_header(page, f"{w}px {theme} header", w)
             for selected in [0, 2]:
                 if selected:
                     tap_map(page, -4650, 1475)
@@ -342,6 +392,39 @@ with sync_playwright() as pw:
             page.locator("open-dreame-vacuum-card").screenshot(path=os.path.join(OUT, f"narrow-{w}-{theme}.png"))
             check(not errors, f"no console errors ({w}px {theme}) {errors}")
             ctx.close()
+
+    # ---- header with long status text and a third chip (cleaning progress), narrow and wide
+    for w in [320, 360, 412, 600]:
+        for theme in ["light", "dark"]:
+            ctx, page, errors = open_page(browser, 1280, 900, f"theme={theme}&variant=cleaning&w={w}")
+            check_header(page, f"{w}px {theme} cleaning header", w, base=False)
+            page.evaluate(f"window.__push('sensor.{P}_state', 'charging_completed'); window.__push('sensor.{P}_status', 'sleeping')")
+            page.wait_for_timeout(100)
+            m = check_header(page, f"{w}px {theme} 'Charging completed' header", w, base=False)
+            check(len(m["chips"]) == 3, f"{w}px {theme}: area, time and progress chips {[c['txt'] for c in m['chips']]}")
+            if w == 320:
+                page.locator("open-dreame-vacuum-card >> #header").screenshot(path=os.path.join(OUT, f"header-320-{theme}-long.png"))
+            check(not errors, f"no console errors (header {w}px {theme}) {errors}")
+            ctx.close()
+
+    # ---- header chips: same meaning, not clickable, hidden when the sensor is missing
+    ctx, page, errors = open_page(browser, 412, 915)
+    chips = page.evaluate("() => [...document.querySelector('open-dreame-vacuum-card').shadowRoot.querySelectorAll('.stat')].map(c => c.title + ': ' + c.textContent.trim())")
+    check(chips == ["Cleaned area: 42 ft²", "Cleaning time: 25 min"], f"header chips {chips}")
+    n0 = len(calls(page))
+    click_card(page, ".stat")
+    page.wait_for_timeout(100)
+    check(len(calls(page)) == n0, "tapping a header chip sends nothing")
+    page.evaluate(f"window.__push('sensor.{P}_cleaning_time', 'unavailable')")
+    page.wait_for_timeout(100)
+    chips = page.evaluate("() => [...document.querySelector('open-dreame-vacuum-card').shadowRoot.querySelectorAll('.stat')].map(c => c.title)")
+    check(chips == ["Cleaned area"], f"cleaning time chip hidden when unavailable {chips}")
+    page.evaluate(f"window.__push('sensor.{P}_cleaned_area', 'unknown')")
+    page.wait_for_timeout(100)
+    gone = page.evaluate("() => { const r = document.querySelector('open-dreame-vacuum-card').shadowRoot; return [r.querySelectorAll('.stat, .stats').length, !!r.querySelector('.hdr-side .bat')]; }")
+    check(gone == [0, True], f"no chips (and no empty chip box) when both are missing; battery stays {gone}")
+    check(not errors, f"no console errors (header chips) {errors}")
+    ctx.close()
 
     browser.close()
 

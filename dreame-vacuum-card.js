@@ -11,7 +11,7 @@
  * (calibration-points affine mapping, room/zone/point modes) — see README.
  */
 
-const VERSION = '1.1.4';
+const VERSION = '1.1.3';
 const TAG = 'open-dreame-vacuum-card';
 
 /* ---------------------------------------------------------------- helpers */
@@ -508,16 +508,14 @@ class OpenDreameVacuumCard extends HTMLElement {
         <div class="robot ${stateClass}"><ha-icon icon="${esc(a.icon || 'mdi:robot-vacuum')}"></ha-icon></div>
         <div class="hdr-text">
           <div class="name">${esc(this._devName())}</div>
-          <div class="state ${stateClass}" title="${esc(main)}">${esc(main)}</div>
-          ${sub.length ? `<div class="sub" title="${sub.map(esc).join(' · ')}">${sub.map(esc).join(' · ')}</div>` : ''}
+          <div class="state ${stateClass}">${esc(main)}</div>
+          ${sub.length ? `<div class="sub">${sub.map(esc).join(' · ')}</div>` : ''}
         </div>
-        <div class="hdr-side">
-          <div class="bat ${batLevel <= 20 ? 'low' : ''}" aria-label="Battery ${Number.isFinite(batLevel) ? batLevel : '?'}%">
-            <ha-icon icon="${bi}"></ha-icon><span>${Number.isFinite(batLevel) ? batLevel + '%' : '–'}</span>
-          </div>
-          ${stats.length ? `<div class="stats">${stats.map(([i, v, l]) => `<div class="stat" title="${l}" aria-label="${l} ${esc(v)}"><ha-icon icon="${i}"></ha-icon>${esc(v)}</div>`).join('')}</div>` : ''}
+        <div class="bat ${batLevel <= 20 ? 'low' : ''}" aria-label="Battery ${Number.isFinite(batLevel) ? batLevel : '?'}%">
+          <ha-icon icon="${bi}"></ha-icon><span>${Number.isFinite(batLevel) ? batLevel + '%' : '–'}</span>
         </div>
-      </div>`;
+      </div>
+      ${stats.length ? `<div class="stats">${stats.map(([i, v, l]) => `<div class="stat" title="${l}" aria-label="${l} ${esc(v)}"><ha-icon icon="${i}"></ha-icon>${esc(v)}</div>`).join('')}</div>` : ''}`;
   }
 
   _banner() {
@@ -1661,28 +1659,21 @@ ha-icon { --mdc-icon-size:20px; display:inline-flex; flex:none; width:var(--mdc-
 .err { color:var(--odv-bad); padding:12px; }
 
 .hdr { padding:16px 16px 8px; }
-/* one row: avatar | name, status, sub-status | battery with the area/time chips under it */
 .hdr-row { display:flex; align-items:center; gap:12px; }
 .robot { width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:var(--odv-soft); color:var(--odv-muted); flex:none; }
 .robot ha-icon { --mdc-icon-size:26px; }
 .robot.busy { background:color-mix(in srgb, var(--odv-accent) 18%, transparent); color:var(--odv-accent); }
 .robot.bad { background:color-mix(in srgb, var(--odv-bad) 18%, transparent); color:var(--odv-bad); }
-.hdr-text { flex:1 1 auto; min-width:0; align-self:flex-start; }
+.hdr-text { flex:1; min-width:0; }
 .name { font-size:13px; color:var(--odv-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.state, .sub { overflow-wrap:anywhere; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
 .state { font-size:20px; font-weight:500; line-height:1.25; }
 .state.busy { color:var(--odv-accent); } .state.bad { color:var(--odv-bad); }
 .sub { font-size:13px; color:var(--odv-muted); }
-.hdr-side { flex:none; align-self:flex-start; display:flex; flex-direction:column; align-items:flex-end; gap:2px; }
-.bat { display:flex; align-items:center; gap:2px; font-weight:500; height:18px; white-space:nowrap; }
-.bat ha-icon { --mdc-icon-size:18px; }
+.bat { display:flex; align-items:center; gap:2px; font-weight:500; }
 .bat.low { color:var(--odv-bad); }
-.stats { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:2px 4px; }
-.stat { display:flex; align-items:center; gap:3px; background:var(--odv-soft); border-radius:999px; padding:0 7px; height:17px; font-size:12px; white-space:nowrap; }
-.stat ha-icon { --mdc-icon-size:13px; color:var(--odv-muted); }
-/* below ~560 px the status text needs the width: chips stack one under the other */
-@container (max-width: 559px) { .stats { flex-direction:column; align-items:flex-end; } }
-@container (max-width: 360px) { .hdr-row { gap:10px; } .state { font-size:18px; } .robot { width:38px; height:38px; } .robot ha-icon { --mdc-icon-size:22px; } }
+.stats { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.stat { display:flex; align-items:center; gap:4px; background:var(--odv-soft); border-radius:999px; padding:4px 10px; font-size:13px; }
+.stat ha-icon { --mdc-icon-size:16px; color:var(--odv-muted); }
 
 .banner { display:flex; align-items:center; gap:8px; margin:4px 16px 8px; padding:10px 12px; border-radius:10px; font-size:14px; }
 .banner span { flex:1; }

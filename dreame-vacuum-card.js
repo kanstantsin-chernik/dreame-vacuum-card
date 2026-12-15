@@ -11,7 +11,7 @@
  * (calibration-points affine mapping, room/zone/point modes) — see README.
  */
 
-const VERSION = '1.1.3';
+const VERSION = '1.1.5';
 const TAG = 'open-dreame-vacuum-card';
 
 /* ---------------------------------------------------------------- helpers */
@@ -1372,6 +1372,14 @@ class OpenDreameVacuumCard extends HTMLElement {
     if (extra.length) groups.push(`<details class="group sgroup"><summary class="gh"><ha-icon icon="mdi:dots-horizontal"></ha-icon>More</summary>${extra.join('')}</details>`);
     const maint = MAINT_BUTTONS.map(([k, l, i, c]) => this._actionBtn(k, l, i, c)).filter(Boolean).join('');
     if (maint) groups.push(`<div class="group"><div class="gh"><ha-icon icon="mdi:map-outline"></ha-icon>Map</div><div class="btngrid">${maint}</div></div>`);
+    // Reloading the config entry is admin-only in Home Assistant, so non-admins don't see it.
+    // It sits first so it is one tap away when the cloud connection gets stuck.
+    if (this._hass.user?.is_admin) {
+      const busy = !!this._reloading;
+      const label = busy ? 'Reloading…' : 'Reload integration';
+      groups.unshift(`<div class="group"><div class="gh"><ha-icon icon="mdi:wrench-cog"></ha-icon>Maintenance</div><div class="btngrid">
+        <button class="act" data-act="reload-entry" ${busy ? 'disabled aria-busy="true"' : ''} aria-label="${label}"><ha-icon icon="mdi:reload"></ha-icon><span>${label}</span></button></div></div>`);
+    }
     const fw = this._k('sensor.firmware_version');
     if (isOk(fw)) groups.push(`<div class="muted small center">Firmware ${esc(fw.state)} · card v${VERSION}</div>`);
     return groups.join('');
@@ -1442,6 +1450,27 @@ class OpenDreameVacuumCard extends HTMLElement {
       });
   }
 
+  /** Reload the vacuum's config entry (fixes a stuck cloud connection). Admin only. */
+  async _reloadEntry() {
+    if (this._reloading) return;
+    const ok = await this._dialog(
+      `<div id="dlg-text">${esc("Reload the Dreame integration? The vacuum's entities will be unavailable for a few seconds.")}</div>`,
+      [
+        ['0', 'Not now', 'flat'],
+        ['1', 'Reload', 'primary'],
+      ],
+    );
+    if (!ok) return;
+    this._reloading = true;
+    this._render('tab');
+    try {
+      await this._call('homeassistant', 'reload_config_entry', { entity_id: this._config.entity }, 'Integration reloaded');
+    } finally {
+      this._reloading = false;
+      this._render('tab');
+    }
+  }
+
   _vacData(extra) {
     return { entity_id: this._config.entity, ...extra };
   }
@@ -1496,6 +1525,9 @@ class OpenDreameVacuumCard extends HTMLElement {
       }
       case 'press':
         this._call('button', 'press', { entity_id: eid }, `${this._label(this._hass.states[eid])}: sent`);
+        break;
+      case 'reload-entry':
+        this._reloadEntry();
         break;
       case 'start':
         this._start();

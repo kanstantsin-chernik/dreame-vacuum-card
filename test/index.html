@@ -91,7 +91,8 @@
     language: 'en',
     locale: { language: 'en' },
     themes: { darkMode: document.body.classList.contains('dark') },
-    user: { is_admin: true, name: 'test' },
+    // ?user=guest -> a non-admin user (admin-only controls are hidden)
+    user: { is_admin: q.get('user') !== 'guest', name: 'test' },
     hassUrl: (p) => p,
     formatEntityState(so, state) {
       const st = state ?? so.state;
@@ -109,6 +110,9 @@
       log.textContent = calls.map((c) => `${c.domain}.${c.service} ${JSON.stringify(c.data)}`).join('\n');
       // Simulate the robot: settings change state; CleanGenius hides/shows the manual settings.
       setTimeout(() => simulate(domain, service, data), 30);
+      // Tests can hold a call open (window.__callDelay ms) or make the next one fail (window.__callFail).
+      if (window.__callFail) { const m = window.__callFail; window.__callFail = null; return Promise.reject(new Error(m)); }
+      if (window.__callDelay) return new Promise((r) => setTimeout(r, window.__callDelay));
       return Promise.resolve();
     },
   };

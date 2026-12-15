@@ -45,7 +45,7 @@ data. Icons are the same Material Design Icons Home Assistant draws.
    type **JavaScript module**. (YAML alternative: `frontend: extra_module_url: [/local/dreame-vacuum-card.js]`
    in `configuration.yaml`, then restart.)
 4. Reload the browser. After updating the file later, add or bump a `?v=` suffix on the resource URL
-   (e.g. `/local/dreame-vacuum-card.js?v=1.1.3`) so phones don't keep a cached copy.
+   (e.g. `/local/dreame-vacuum-card.js?v=1.1.5`) so phones don't keep a cached copy.
 
 ### Add the card
 
@@ -138,6 +138,7 @@ vacuum device's entities by the integration's `translation_key`, and `entities:`
 - **Settings**: grouped switches, selects, numbers and times (Cleaning, Obstacles & AI, DND & sound,
   Device); a *More* group holds anything else the integration exposes. Map buttons (fast mapping, map
   backup, reload shortcuts).
+  A *Reload integration* button at the top (admins only, with confirmation) reloads the integration when it gets stuck.
 - **History**: last cleaning, totals, the 10 most recent runs (*Show all* expands) and a map viewer per run
   when the camera exposes `cleaning_history_picture`.
 

@@ -296,6 +296,58 @@ with sync_playwright() as pw:
         check(not errors, f"no console errors (desktop {theme}) {errors}")
         ctx.close()
 
+    # ---- Settings > Maintenance: "Reload integration" (admin only, confirm, one reload_config_entry call)
+    RELOAD = 'button[data-act="reload-entry"]'
+    ctx, page, errors = open_page(browser, 412, 915, "tab=settings")
+    btn = page.locator(f"open-dreame-vacuum-card >> {RELOAD}")
+    check(btn.count() == 1 and "Reload integration" in btn.inner_text(), "admin sees the Reload integration button")
+    grp = page.evaluate("""() => { const b = document.querySelector('open-dreame-vacuum-card').shadowRoot.querySelector('[data-act="reload-entry"]');
+      return { cls: b.className, icon: b.querySelector('ha-icon').getAttribute('icon'), head: b.closest('.group').querySelector('.gh').textContent.trim() }; }""")
+    check(grp == {"cls": "act", "icon": "mdi:reload", "head": "Maintenance"}, f"button is a station-style action in a Maintenance group {grp}")
+    first = page.evaluate("""() => { const t = document.querySelector('open-dreame-vacuum-card').shadowRoot.getElementById('tab');
+      return !!t.firstElementChild && !!t.firstElementChild.querySelector('[data-act="reload-entry"]'); }""")
+    check(first, "Maintenance group with Reload integration is the first item of the Settings tab")
+    n0 = len(calls(page))
+    btn.click()
+    page.wait_for_timeout(100)
+    txt = page.locator("open-dreame-vacuum-card >> #dlg").inner_text()
+    check(page.locator("open-dreame-vacuum-card >> #dlg").is_visible() and "Reload the Dreame integration?" in txt
+          and "Not now" in txt and "Reload" in txt, f"reload asks for confirmation {txt!r}")
+    click_card(page, '#dlg-btns button[data-v="0"]')
+    page.wait_for_timeout(200)
+    check(len(calls(page)) == n0 and not page.locator("open-dreame-vacuum-card >> #dlg").is_visible(), "Not now closes without a call")
+    page.evaluate("window.__callDelay = 600")
+    btn.click()
+    page.wait_for_timeout(100)
+    click_card(page, '#dlg-btns button[data-v="1"]')
+    page.wait_for_timeout(150)
+    busy = page.locator(f"open-dreame-vacuum-card >> {RELOAD}")
+    check(busy.is_disabled() and "Reloading…" in busy.inner_text(), f"button is disabled and says Reloading… while pending {busy.inner_text()!r}")
+    page.wait_for_timeout(800)
+    page.evaluate("window.__callDelay = 0")
+    got = calls(page)[n0:]
+    check(got == [{"domain": "homeassistant", "service": "reload_config_entry", "data": {"entity_id": f"vacuum.{P}"}}],
+          f"Reload makes exactly one reload_config_entry call {got}")
+    after = page.locator(f"open-dreame-vacuum-card >> {RELOAD}")
+    check(after.is_enabled() and "Reload integration" in after.inner_text(), "button is enabled again after the reload")
+    # a failed call shows the card's error toast and re-enables the button
+    page.evaluate("window.__callFail = 'Unauthorized'")
+    after.click()
+    page.wait_for_timeout(100)
+    click_card(page, '#dlg-btns button[data-v="1"]')
+    page.wait_for_timeout(200)
+    toast = page.evaluate("() => { const t = document.querySelector('open-dreame-vacuum-card').shadowRoot.getElementById('toast'); return [t.className, t.textContent]; }")
+    check("bad" in toast[0] and "Failed: Unauthorized" in toast[1], f"failed reload shows the error toast {toast}")
+    check(page.locator(f"open-dreame-vacuum-card >> {RELOAD}").is_enabled(), "button is enabled again after a failure")
+    check(not errors, f"no console errors (reload integration) {errors}")
+    ctx.close()
+    ctx, page, errors = open_page(browser, 412, 915, "tab=settings&user=guest")
+    check(page.locator("open-dreame-vacuum-card >> .sgroup").count() > 0, "settings tab renders for a non-admin")
+    check(page.locator(f"open-dreame-vacuum-card >> {RELOAD}").count() == 0
+          and "Maintenance" not in page.locator("open-dreame-vacuum-card >> #tab").inner_text(), "non-admin does not see Reload integration")
+    check(not errors, f"no console errors (non-admin settings) {errors}")
+    ctx.close()
+
     # ---- every icon the card draws is vendored in test/mdi-icons.js (screenshots show real glyphs)
     ctx, page, errors = open_page(browser, 412, 915, "variant=manual")
     for tab in ["clean", "rooms", "station", "care", "settings", "history"]:

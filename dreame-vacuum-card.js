@@ -11,7 +11,7 @@
  * (calibration-points affine mapping, room/zone/point modes) — see README.
  */
 
-const VERSION = '1.1.5';
+const VERSION = '1.1.6';
 const TAG = 'open-dreame-vacuum-card';
 
 /* ---------------------------------------------------------------- helpers */
@@ -1750,10 +1750,12 @@ section[hidden] { display:none; }
 .maptools { position:absolute; top:8px; right:8px; z-index:2; }
 .mapsel { max-width:180px; }
 .noimg { padding:40px 0; text-align:center; color:var(--odv-muted); }
-svg .sel { fill:color-mix(in srgb, var(--odv-accent) 35%, transparent); stroke:var(--odv-accent); }
+/* Map overlays: tint with fill-opacity, not color-mix(). An SVG fill the browser can't parse falls back to
+   opaque black, and older WebViews (Chrome < 111, e.g. wall tablets) have no color-mix(). */
+svg .sel { fill:var(--odv-accent); fill-opacity:.35; stroke:var(--odv-accent); }
 svg .badge { fill:var(--odv-accent); stroke:#fff; stroke-width:1.5; }
 svg .badge-t { fill:#fff; text-anchor:middle; dominant-baseline:central; font-weight:700; font-family:sans-serif; pointer-events:none; }
-svg .zone { fill:color-mix(in srgb, var(--odv-accent) 22%, transparent); stroke:var(--odv-accent); stroke-dasharray:6 4; }
+svg .zone { fill:var(--odv-accent); fill-opacity:.22; stroke:var(--odv-accent); stroke-dasharray:6 4; }
 svg .zone.draft { stroke-dasharray:none; }
 svg .zdel circle { fill:var(--odv-bad); stroke:#fff; stroke-width:1.5; cursor:pointer; }
 svg .zdel text { fill:#fff; text-anchor:middle; dominant-baseline:central; font-family:sans-serif; font-weight:700; pointer-events:none; }

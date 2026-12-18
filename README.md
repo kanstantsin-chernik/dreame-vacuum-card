@@ -45,7 +45,7 @@ data. Icons are the same Material Design Icons Home Assistant draws.
    type **JavaScript module**. (YAML alternative: `frontend: extra_module_url: [/local/dreame-vacuum-card.js]`
    in `configuration.yaml`, then restart.)
 4. Reload the browser. After updating the file later, add or bump a `?v=` suffix on the resource URL
-   (e.g. `/local/dreame-vacuum-card.js?v=1.1.5`) so phones don't keep a cached copy.
+   (e.g. `/local/dreame-vacuum-card.js?v=1.1.6`) so phones don't keep a cached copy.
 
 ### Add the card
 
@@ -191,7 +191,9 @@ python3 -m venv .venv && .venv/bin/pip install playwright pillow   # uses the in
   after confirmation, Pause → Resume after a state push, and that the map `<img>` survives updates.
   At card widths 320, 360 and 600 px (light and dark) it checks that the Start pill is at most 52 px
   tall with a one-line label, that all six tabs are visible and unclipped, and that the Clean tab's
-  pills don't overflow; and that every icon the card draws is vendored in `test/mdi-icons.js`.
+  pills don't overflow; that selected rooms on the map are a translucent accent tint (never opaque black,
+  light and dark) and the map overlay fills don't rely on `color-mix()`; and that every icon the card
+  draws is vendored in `test/mdi-icons.js`.
 - `deploy.sh` copies the card to a Home Assistant instance over SSH, sets `?v=<VERSION>` on its
   `frontend: extra_module_url` entry, and restarts Core only when that URL changed. Its settings (SSH
   target, optional jump hop and key, config dir, HA URL) live in a git-ignored `deploy.json`; copy

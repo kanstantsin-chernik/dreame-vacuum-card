@@ -87,6 +87,25 @@ def check_no_hint(page, label):
     check(not txt["hint"] and not left, f"no map instruction hint ({label}) {left}")
 
 
+OVERLAY = """() => { const r = document.querySelector('open-dreame-vacuum-card').shadowRoot;
+  const alpha = (c) => { const m = c.match(/\\/\\s*([\\d.]+)\\)$|rgba\\([^)]*,\\s*([\\d.]+)\\)$/); return m ? parseFloat(m[1] ?? m[2]) : 1; };
+  const black = (c) => /^rgba?\\(0, 0, 0[,)]|^color\\(srgb 0 0 0[ )]/.test(c);
+  const css = [...r.querySelectorAll('style')].map(s => s.textContent).join('');
+  const rules = css.match(/svg[^{}]*\\{[^}]*\\}/g) || [];
+  return { mix: rules.filter(x => /fill:[^;}]*color-mix/.test(x)),
+    sel: [...r.querySelectorAll('#ov .sel')].map(e => { const s = getComputedStyle(e);
+      return { fill: s.fill, black: black(s.fill), a: alpha(s.fill) * parseFloat(s.fillOpacity) * parseFloat(s.opacity) }; }) }; }"""
+
+
+def check_overlay(page, label, n):
+    """Selected rooms must be a translucent accent tint, never opaque black (an unparsable SVG fill is black)."""
+    o = page.evaluate(OVERLAY)
+    sel = o["sel"]
+    check(len(sel) == n and all(not x["black"] and 0.15 <= x["a"] <= 0.6 for x in sel),
+          f"selected-room overlay is a translucent tint, not opaque black ({label}) {sel}")
+    check(not o["mix"], f"map overlay fills don't need color-mix() (black on Chrome < 111) {o['mix']}")
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel="chrome", headless=True)
 
@@ -127,6 +146,7 @@ with sync_playwright() as pw:
     check_no_hint(page, "rooms mode, 2 selected")
     start = page.locator("open-dreame-vacuum-card >> button.primary").first.inner_text()
     check("2 rooms" in start, f"selected-room counter still shown on Start {start!r}")
+    check_overlay(page, "phone light", 2)
     tap_map(page, -4650, 1475)
     check(sel() == [2], "second tap deselects room")
     tap_map(page, -4650, 1475)
@@ -380,6 +400,8 @@ with sync_playwright() as pw:
                 if selected:
                     tap_map(page, -4650, 1475)
                     tap_map(page, -3450, -4250)
+                    if w == 412:
+                        check_overlay(page, f"{w}px {theme}", 2)
                 m = page.evaluate(MEASURE)
                 tag = f"{w}px {theme}{' 2 rooms' if selected else ''}"
                 check(m["card"] == w, f"{tag}: card is {w} px wide ({m['card']})")

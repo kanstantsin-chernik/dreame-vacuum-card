@@ -82,12 +82,20 @@
     set(`sensor.${P}_clean_water_tank_status`, 'not_installed');
   }
 
+  // Device registry (hass.devices): ?devices=none|multi|ambiguous vary how the vacuum's config entry resolves.
+  const DEVICES = {
+    default: { 'device-x60': { id: 'device-x60', config_entries: ['entry-dreame'], primary_config_entry: 'entry-dreame' } },
+    none: undefined,
+    multi: { 'device-x60': { id: 'device-x60', config_entries: ['entry-other', 'entry-dreame'], primary_config_entry: 'entry-dreame' } },
+    ambiguous: { 'device-x60': { id: 'device-x60', config_entries: ['entry-other', 'entry-dreame'], primary_config_entry: null } },
+  };
   const calls = (window.__calls = []);
   const log = document.getElementById('log');
   const tr = fixture.translations || {};
   const hass = {
     states,
     entities: fixture.entities,
+    devices: DEVICES[q.get('devices') || 'default'],
     language: 'en',
     locale: { language: 'en' },
     themes: { darkMode: document.body.classList.contains('dark') },

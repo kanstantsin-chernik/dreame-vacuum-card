@@ -11,7 +11,7 @@
  * (calibration-points affine mapping, room/zone/point modes) — see README.
  */
 
-const VERSION = '1.1.6';
+const VERSION = '1.1.7';
 const TAG = 'open-dreame-vacuum-card';
 
 /* ---------------------------------------------------------------- helpers */
@@ -1464,11 +1464,26 @@ class OpenDreameVacuumCard extends HTMLElement {
     this._reloading = true;
     this._render('tab');
     try {
-      await this._call('homeassistant', 'reload_config_entry', { entity_id: this._config.entity }, 'Integration reloaded');
+      // Target the config entry by id; targeting it by entity is deprecated in Home Assistant.
+      const entryId = this._entryId();
+      await this._call('homeassistant', 'reload_config_entry', entryId ? { entry_id: entryId } : { entity_id: this._config.entity }, 'Integration reloaded');
     } finally {
       this._reloading = false;
       this._render('tab');
     }
+  }
+
+  /**
+   * Config entry id of the vacuum, or null. `hass.entities` (the display registry) has no
+   * config_entry_id, so it comes from the vacuum's device: its primary config entry, else its only one.
+   */
+  _entryId() {
+    const devId = this._hass.entities?.[this._config.entity]?.device_id;
+    const dev = devId ? this._hass.devices?.[devId] : null;
+    if (!dev) return null;
+    const entries = Array.isArray(dev.config_entries) ? dev.config_entries : [];
+    if (dev.primary_config_entry && (!entries.length || entries.includes(dev.primary_config_entry))) return dev.primary_config_entry;
+    return entries.length === 1 ? entries[0] : null;
   }
 
   _vacData(extra) {

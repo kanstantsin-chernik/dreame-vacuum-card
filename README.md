@@ -23,7 +23,7 @@ data. Icons are the same Material Design Icons Home Assistant draws.
 
 - Home Assistant with the [Tasshack/dreame-vacuum](https://github.com/Tasshack/dreame-vacuum)
   integration (`dreame_vacuum`) set up for your robot, with its map camera enabled for the map features.
-- Tested with Home Assistant 2026.12 and dreame-vacuum v2.0.3 on a **Dreame X60 Max Ultra Complete**.
+- Tested with Home Assistant 2026.12 and dreame-vacuum v2.0.5 on a **Dreame X60 Max Ultra Complete**.
   Other robots supported by the integration should work: everything is derived from the configured
   vacuum entity, and controls whose entities don't exist on your model are simply hidden.
 
@@ -45,7 +45,7 @@ data. Icons are the same Material Design Icons Home Assistant draws.
    type **JavaScript module**. (YAML alternative: `frontend: extra_module_url: [/local/dreame-vacuum-card.js]`
    in `configuration.yaml`, then restart.)
 4. Reload the browser. After updating the file later, add or bump a `?v=` suffix on the resource URL
-   (e.g. `/local/dreame-vacuum-card.js?v=1.1.6`) so phones don't keep a cached copy.
+   (e.g. `/local/dreame-vacuum-card.js?v=1.1.7`) so phones don't keep a cached copy.
 
 ### Add the card
 
@@ -138,7 +138,8 @@ vacuum device's entities by the integration's `translation_key`, and `entities:`
 - **Settings**: grouped switches, selects, numbers and times (Cleaning, Obstacles & AI, DND & sound,
   Device); a *More* group holds anything else the integration exposes. Map buttons (fast mapping, map
   backup, reload shortcuts).
-  A *Reload integration* button at the top (admins only, with confirmation) reloads the integration when it gets stuck.
+  A *Reload integration* button at the top (admins only, with confirmation) reloads the integration when it gets stuck
+  (it reloads the vacuum's config entry by id, found through its device; no command is sent to the robot).
 - **History**: last cleaning, totals, the 10 most recent runs (*Show all* expands) and a map viewer per run
   when the camera exposes `cleaning_history_picture`.
 
@@ -192,8 +193,10 @@ python3 -m venv .venv && .venv/bin/pip install playwright pillow   # uses the in
   At card widths 320, 360 and 600 px (light and dark) it checks that the Start pill is at most 52 px
   tall with a one-line label, that all six tabs are visible and unclipped, and that the Clean tab's
   pills don't overflow; that selected rooms on the map are a translucent accent tint (never opaque black,
-  light and dark) and the map overlay fills don't rely on `color-mix()`; and that every icon the card
-  draws is vendored in `test/mdi-icons.js`.
+  light and dark) and the map overlay fills don't rely on `color-mix()`; that *Reload integration* (admins
+  only, after confirmation) reloads the config entry by `entry_id` from the device registry and falls back to
+  `entity_id` only when no single entry resolves (`?devices=none|multi|ambiguous`); and that every icon the
+  card draws is vendored in `test/mdi-icons.js`.
 - `deploy.sh` copies the card to a Home Assistant instance over SSH, sets `?v=<VERSION>` on its
   `frontend: extra_module_url` entry, and restarts Core only when that URL changed. Its settings (SSH
   target, optional jump hop and key, config dir, HA URL) live in a git-ignored `deploy.json`; copy

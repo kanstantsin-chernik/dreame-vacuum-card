@@ -346,8 +346,8 @@ with sync_playwright() as pw:
     page.wait_for_timeout(800)
     page.evaluate("window.__callDelay = 0")
     got = calls(page)[n0:]
-    check(got == [{"domain": "homeassistant", "service": "reload_config_entry", "data": {"entity_id": f"vacuum.{P}"}}],
-          f"Reload makes exactly one reload_config_entry call {got}")
+    check(got == [{"domain": "homeassistant", "service": "reload_config_entry", "data": {"entry_id": "entry-dreame"}}],
+          f"Reload makes exactly one reload_config_entry call, by config entry id {got}")
     after = page.locator(f"open-dreame-vacuum-card >> {RELOAD}")
     check(after.is_enabled() and "Reload integration" in after.inner_text(), "button is enabled again after the reload")
     # a failed call shows the card's error toast and re-enables the button
@@ -361,6 +361,22 @@ with sync_playwright() as pw:
     check(page.locator(f"open-dreame-vacuum-card >> {RELOAD}").is_enabled(), "button is enabled again after a failure")
     check(not errors, f"no console errors (reload integration) {errors}")
     ctx.close()
+    # the config entry id comes from the vacuum's device; entity_id is only the fallback when none resolves
+    for devices, want, label in [
+        ("multi", {"entry_id": "entry-dreame"}, "device with several config entries uses its primary entry"),
+        ("ambiguous", {"entity_id": f"vacuum.{P}"}, "several config entries and no primary fall back to entity_id"),
+        ("none", {"entity_id": f"vacuum.{P}"}, "no device registry falls back to entity_id"),
+    ]:
+        ctx, page, errors = open_page(browser, 412, 915, f"tab=settings&devices={devices}")
+        n0 = len(calls(page))
+        click_card(page, RELOAD)
+        page.wait_for_timeout(100)
+        click_card(page, '#dlg-btns button[data-v="1"]')
+        page.wait_for_timeout(200)
+        got = calls(page)[n0:]
+        check(got == [{"domain": "homeassistant", "service": "reload_config_entry", "data": want}], f"reload: {label} {got}")
+        check(not errors, f"no console errors (reload, devices={devices}) {errors}")
+        ctx.close()
     ctx, page, errors = open_page(browser, 412, 915, "tab=settings&user=guest")
     check(page.locator("open-dreame-vacuum-card >> .sgroup").count() > 0, "settings tab renders for a non-admin")
     check(page.locator(f"open-dreame-vacuum-card >> {RELOAD}").count() == 0

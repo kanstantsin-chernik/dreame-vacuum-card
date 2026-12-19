@@ -82,12 +82,15 @@
     set(`sensor.${P}_clean_water_tank_status`, 'not_installed');
   }
 
-  // Device registry (hass.devices): ?devices=none|multi|ambiguous vary how the vacuum's config entry resolves.
+  // Device registry (hass.devices): ?devices=future|legacy|multi|ambiguous|none vary how the vacuum's config entry
+  // resolves. default = Home Assistant 2026.12 (config_entry_id plus the deprecated config_entries/primary_config_entry).
   const DEVICES = {
-    default: { 'device-x60': { id: 'device-x60', config_entries: ['entry-dreame'], primary_config_entry: 'entry-dreame' } },
-    none: undefined,
+    default: { 'device-x60': { id: 'device-x60', config_entry_id: 'entry-dreame', config_entries: ['entry-dreame'], primary_config_entry: 'entry-dreame' } },
+    future: { 'device-x60': { id: 'device-x60', config_entry_id: 'entry-dreame' } },
+    legacy: { 'device-x60': { id: 'device-x60', config_entries: ['entry-dreame'] } },
     multi: { 'device-x60': { id: 'device-x60', config_entries: ['entry-other', 'entry-dreame'], primary_config_entry: 'entry-dreame' } },
     ambiguous: { 'device-x60': { id: 'device-x60', config_entries: ['entry-other', 'entry-dreame'], primary_config_entry: null } },
+    none: undefined,
   };
   const calls = (window.__calls = []);
   const log = document.getElementById('log');

@@ -195,7 +195,7 @@ python3 -m venv .venv && .venv/bin/pip install playwright pillow   # uses the in
   pills don't overflow; that selected rooms on the map are a translucent accent tint (never opaque black,
   light and dark) and the map overlay fills don't rely on `color-mix()`; that *Reload integration* (admins
   only, after confirmation) reloads the config entry by `entry_id` from the device registry and falls back to
-  `entity_id` only when no single entry resolves (`?devices=none|multi|ambiguous`); and that every icon the
+  `entity_id` only when no single entry resolves (`?devices=future|legacy|multi|ambiguous|none`); and that every icon the
   card draws is vendored in `test/mdi-icons.js`.
 - `deploy.sh` copies the card to a Home Assistant instance over SSH, sets `?v=<VERSION>` on its
   `frontend: extra_module_url` entry, and restarts Core only when that URL changed. Its settings (SSH

@@ -1475,12 +1475,14 @@ class OpenDreameVacuumCard extends HTMLElement {
 
   /**
    * Config entry id of the vacuum, or null. `hass.entities` (the display registry) has no
-   * config_entry_id, so it comes from the vacuum's device: its primary config entry, else its only one.
+   * config_entry_id, so it comes from the vacuum's device: `config_entry_id` (Home Assistant 2026.12+,
+   * one entry per device), else the older `primary_config_entry`, else its only `config_entries` item.
    */
   _entryId() {
     const devId = this._hass.entities?.[this._config.entity]?.device_id;
     const dev = devId ? this._hass.devices?.[devId] : null;
     if (!dev) return null;
+    if (typeof dev.config_entry_id === 'string' && dev.config_entry_id) return dev.config_entry_id;
     const entries = Array.isArray(dev.config_entries) ? dev.config_entries : [];
     if (dev.primary_config_entry && (!entries.length || entries.includes(dev.primary_config_entry))) return dev.primary_config_entry;
     return entries.length === 1 ? entries[0] : null;

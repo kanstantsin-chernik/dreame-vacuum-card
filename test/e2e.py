@@ -363,6 +363,8 @@ with sync_playwright() as pw:
     ctx.close()
     # the config entry id comes from the vacuum's device; entity_id is only the fallback when none resolves
     for devices, want, label in [
+        ("future", {"entry_id": "entry-dreame"}, "device with only config_entry_id (deprecated fields removed)"),
+        ("legacy", {"entry_id": "entry-dreame"}, "older device registry: the only config_entries item"),
         ("multi", {"entry_id": "entry-dreame"}, "device with several config entries uses its primary entry"),
         ("ambiguous", {"entity_id": f"vacuum.{P}"}, "several config entries and no primary fall back to entity_id"),
         ("none", {"entity_id": f"vacuum.{P}"}, "no device registry falls back to entity_id"),
